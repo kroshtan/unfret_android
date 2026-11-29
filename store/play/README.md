@@ -1,6 +1,7 @@
 # Google Play listing images
 
-The images for the app's Google Play store listing, and what makes them. Regenerate everything with
+The images for the app's Google Play store listing, and what makes them. The listing's texts (name, short and full
+description) are in [listing.en-US.md](listing.en-US.md). Regenerate everything with
 `make play-store-images` (or `store/play/screenshots.sh`).
 
 | File | Size | Play Console field | What it is |

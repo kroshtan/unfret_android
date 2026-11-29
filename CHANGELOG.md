@@ -104,6 +104,10 @@ unfret.net on the backend release with free checks for shoppers (0.16.0). Since 
 - The reason shown for a result without any (an older server's) is the server's own "overall" reason in its new
   words, "Nothing clear-cut", instead of "Several small signals". The server now counts and names the small signs
   itself ("Two small signs: …"), and marks their areas in "What we checked".
+- **Google Play listing texts** (`store/play/listing.en-US.md`, new): the name, short description ("Check a shop or ad
+  before you pay. Free, no account.") and full description, which leads with the consumer protection question and the
+  risk level from 0 to 4; fake shops, fake discounts and dropshipping are examples further down. Nothing about
+  donating, buying checks or prices.
 
 ## 0.1.0 (2026-11-20)
 
