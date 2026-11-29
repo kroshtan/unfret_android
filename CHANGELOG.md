@@ -1,10 +1,10 @@
 # Changelog
 
-## 0.2.0-beta.1 (unreleased)
+## 0.2.0 (unreleased)
 
-Free checks: no pass, no account. The beta for unfret.net/android (`versionCode` 4); Google Play gets the same app as
-0.2.0 (`versionCode` 5) after it, so Play takes over from the beta (docs/RELEASING.md, the version rule). Needs
-unfret.net on the backend release with free checks for shoppers (0.16.0). Since 0.1.0:
+Free checks: no pass, no account. The Google Play release (`versionCode` 5) of what 0.2.0-beta.1 (`versionCode` 4)
+brought to unfret.net/android first; nothing changed in the app since the beta. Needs unfret.net on the backend release
+with free checks for shoppers (0.16.0). Since 0.1.0:
 
 - **Store screenshots for free checks** (`make play-store-images`, store/play/README.md): the home screen, a shared
   page, risk levels 4 (with the findings behind it), 3, 2 and 0, and "Wrong result?"; no pass, packs or balance. The
