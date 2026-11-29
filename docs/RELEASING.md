@@ -204,7 +204,7 @@ APK" workflow uploads each release's app bundle itself ("Releasing on Google Pla
    (Play Console's "use an existing app signing key", exported with Google's PEPK tool) and make a separate *upload*
    key (a lost upload key can be reset). If Play generates its own signing key instead, the two kinds of install
    can't update each other: say so on unfret.net/android when the app is listed.
-3. Store listing from the README; its images (icon, feature graphic, phone screenshots of the play build) are in
+3. Store listing from [store/play/listing.en-US.md](../store/play/listing.en-US.md); its images (icon, feature graphic, phone screenshots of the play build) are in
    [store/play/](../store/play/README.md). Privacy policy URL: publish [PRIVACY.md](../PRIVACY.md) on unfret.net.
    Data safety form: see "Data safety" below. Content rating questionnaire; target audience adults.
 4. Payments and donations: the Play build is the `play` build type (`Storefront`). Every check is free and nothing
