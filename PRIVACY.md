@@ -33,7 +33,7 @@ The page itself is not changed. The code that does this is the browser extension
 Only to the Unfret API (`unfret.net`, hosted in the EU), when you tap "Check this page" or "Quick check": the page
 address, and the product facts and text described above. **Nothing that identifies you**: no pass, no account, no
 e-mail, no device identifier (no Android ID, advertising ID, App Set ID or Play Integrity). Requests name the app and
-its version (`Unfret-Android/0.1.0`), not your phone.
+its version (`Unfret-Android/0.2.0-beta.1`), not your phone.
 
 **A deep check's puzzle.** Before a deep check the app asks `unfret.net` for a small puzzle
 (`GET /v1/analyze/challenge`), solves it on the phone (a proof of work that keeps free checks fair) and sends the
