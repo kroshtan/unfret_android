@@ -8,11 +8,13 @@ donate or support link, no words about donating, and nothing about buying checks
 payments policy). Checks are free and nothing is sold. Never call a shop a scam, and name no real shop
 as bad.
 
-## App name (≤ 30 characters; 6)
+## App name (≤ 30 characters; 29)
 
 ```
-Unfret
+Unfret – Check before you buy
 ```
+
+The app's own label on the phone stays "Unfret"; only the Play listing carries the longer name.
 
 ## Short description (≤ 80 characters; 52)
 
