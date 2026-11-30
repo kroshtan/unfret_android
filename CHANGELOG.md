@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-11-30)
 
 Free checks: no pass, no account. The Google Play release (`versionCode` 5) of what 0.2.0-beta.1 (`versionCode` 4)
 brought to unfret.net/android first; nothing changed in the app since the beta. Needs unfret.net on the backend release
