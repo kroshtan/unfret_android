@@ -4,6 +4,7 @@
 //
 //   node --test test.mjs     (needs extractor/.extension: ./fetch-extension.sh)
 import assert from "node:assert/strict";
+import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
@@ -19,15 +20,24 @@ const INDEX = JSON.parse(readFileSync(join(FIXTURES, "index.json"), "utf8"));
 // The visitor's details planted in the fixtures (the extension's test/privacy.test.ts).
 const PERSONAL = /Jane|jane\.doe|Kerkstraat|Elm Street|Springfield|0612345678|98765432|555-0142|3511 AB/u;
 
+/** A reader name as the app picks one (PageReading.newReaderName). */
+const randomName = () => `__unfret_${randomBytes(16).toString("hex")}`;
+
+/** Evaluate the bundle the way the app does (PageReading.inject): under this check's own name. */
+function inject(window, name = randomName()) {
+  window.eval(`(function (__unfretReaderName) {\n${BUNDLE}\n})(${JSON.stringify(name)});`);
+  return window[name];
+}
+
 /** Load a fixture as the WebView would show it, inject the bundle, run it and wait for the result. */
-async function run(name, options) {
+async function run(name, options, url = INDEX[name]) {
   const html = readFileSync(join(FIXTURES, `${name}.html`), "utf8");
-  const dom = new JSDOM(html, { url: INDEX[name], runScripts: "outside-only", pretendToBeVisual: true });
+  const dom = new JSDOM(html, { url, runScripts: "outside-only", pretendToBeVisual: true });
   try {
-    dom.window.eval(BUNDLE);
-    dom.window.__unfretAndroid.start(options);
+    const reader = inject(dom.window);
+    reader.start(options);
     for (let i = 0; i < 200; i++) {
-      const state = JSON.parse(dom.window.__unfretAndroid.poll());
+      const state = JSON.parse(reader.poll());
       if (state.status === "done") return state.result;
       if (state.status === "error") throw new Error(state.message);
       await new Promise((r) => setTimeout(r, 25));
@@ -52,13 +62,50 @@ const PARITY = [
 ];
 
 describe("the bundled extractor", () => {
-  it("defines nothing but its own entry point", () => {
+  it("defines nothing but its own entry point, under the name the app gave it", () => {
     const dom = new JSDOM("<p>x</p>", { url: "https://shop.test/", runScripts: "outside-only" });
-    const before = new Set(Object.keys(dom.window));
-    dom.window.eval(BUNDLE);
-    const added = Object.keys(dom.window).filter((k) => !before.has(k));
-    assert.deepEqual(added, ["__unfretAndroid"]);
-    assert.equal(JSON.parse(dom.window.__unfretAndroid.poll()), null);
+    const before = new Set(Object.getOwnPropertyNames(dom.window));
+    const name = randomName();
+    const reader = inject(dom.window, name);
+    const added = Object.getOwnPropertyNames(dom.window).filter((k) => !before.has(k));
+    assert.deepEqual(added, [name]);
+    assert.equal(JSON.parse(reader.poll()), null);
+    dom.window.close();
+  });
+
+  it("can't be replaced by the page once it is there", () => {
+    const dom = new JSDOM("<p>x</p>", { url: "https://shop.test/", runScripts: "outside-only" });
+    const name = randomName();
+    const reader = inject(dom.window, name);
+    dom.window.eval(`window[${JSON.stringify(name)}] = { poll: () => "forged" };`);
+    assert.throws(() =>
+      dom.window.eval(`Object.defineProperty(window, ${JSON.stringify(name)}, { get: () => ({ poll: () => "forged" }) });`),
+    );
+    dom.window.eval(`window[${JSON.stringify(name)}].poll = () => "forged";`);
+    assert.equal(dom.window[name], reader);
+    assert.equal(JSON.parse(reader.poll()), null);
+    dom.window.close();
+  });
+
+  it("won't run without a name from the app", () => {
+    const dom = new JSDOM("<p>x</p>", { url: "https://shop.test/", runScripts: "outside-only" });
+    assert.throws(() => dom.window.eval(BUNDLE));
+    assert.throws(() => inject(dom.window, "__unfretAndroid"));
+    dom.window.close();
+  });
+
+  it("sends the page's address as the extension does: no fragment, tracking, session or e-mail", async () => {
+    const page = new URL(INDEX["shopify-glow"]);
+    page.searchParams.set("variant", "42");
+    page.searchParams.set("utm_source", "newsletter");
+    page.searchParams.set("email", "someone@example.com");
+    page.searchParams.set("token", "abc123");
+    page.hash = "reviews";
+    const { facts } = await run("shopify-glow", { live: true, timerWaitMs: 10 }, page.toString());
+    const sent = new URL(facts.url);
+    assert.equal(sent.hash, "");
+    assert.equal(sent.searchParams.get("variant"), "42");
+    for (const name of ["utm_source", "email", "token"]) assert.equal(sent.searchParams.has(name), false, name);
   });
 
   for (const name of PARITY) {
@@ -97,12 +144,12 @@ describe("the bundled extractor", () => {
 
   it("reports a failure instead of hanging", async () => {
     const dom = new JSDOM("<p>x</p>", { url: "https://shop.test/", runScripts: "outside-only" });
-    dom.window.eval(BUNDLE);
+    const reader = inject(dom.window);
     // A page that broke the DOM API the extractor needs.
     dom.window.eval("Document.prototype.querySelectorAll = () => { throw new Error('broken page'); }");
-    dom.window.__unfretAndroid.start({ live: false });
+    reader.start({ live: false });
     await new Promise((r) => setTimeout(r, 50));
-    const state = JSON.parse(dom.window.__unfretAndroid.poll());
+    const state = JSON.parse(reader.poll());
     assert.equal(state.status, "error");
     dom.window.close();
   });

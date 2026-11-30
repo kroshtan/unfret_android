@@ -2,6 +2,8 @@ package net.unfret.android
 
 import org.json.JSONObject
 import org.json.JSONTokener
+import java.net.URL
+import java.security.SecureRandom
 
 /**
  * The page reader's side of the WebView: the scripts the app evaluates in the page and what their answers mean.
@@ -11,11 +13,56 @@ object PageReading {
     /** The bundle's file in the app's assets. */
     const val BUNDLE_ASSET = "unfret-extract.js"
 
-    /** Starts the extraction the extension runs (`extractPage(document, location.href, { live: true })`). */
-    const val START = ";window.__unfretAndroid.start({ live: true });"
+    private val random = SecureRandom()
 
-    /** Asks how it's going; a page that navigated away has lost the reader. */
-    const val POLL = "(function(){var u=window.__unfretAndroid;return u?u.poll():'{\"status\":\"gone\"}';})()"
+    /**
+     * A new name for one check's reader on `window` (`__unfret_` and 32 hex digits). The reader runs in the page's
+     * own JavaScript, so a fixed name would let a page define a fake reader ahead of time that answers with another
+     * shop's facts; a page can't guess this one, and the bundle defines it read-only (extractor/entry.ts).
+     */
+    fun newReaderName(): String {
+        val bytes = ByteArray(16).also(random::nextBytes)
+        return "__unfret_" + bytes.joinToString("") { (it.toInt() and 0xff).toString(16).padStart(2, '0') }
+    }
+
+    /**
+     * The script that defines the reader under [name] and starts the extraction the extension runs
+     * (`extractPage(document, checkedUrl(location.href), { live: true })`). The bundle reads its name from the
+     * wrapper's parameter.
+     */
+    fun inject(bundle: String, name: String): String {
+        val quoted = JSONObject.quote(name)
+        return "(function (__unfretReaderName) {\n$bundle\n})($quoted);\n" +
+            "Object.getOwnPropertyDescriptor(window, $quoted).value.start({ live: true });"
+    }
+
+    /**
+     * Asks how it's going; a page that navigated away has lost the reader. Only an own property of `window` counts
+     * (not something a page put on its prototype chain).
+     */
+    fun poll(name: String): String =
+        "(function(){var d=Object.getOwnPropertyDescriptor(window,${JSONObject.quote(name)});" +
+            "return d&&d.value?d.value.poll():'{\"status\":\"gone\"}';})()"
+
+    /**
+     * Whether a finished reading is about the page the WebView shows: its address ([extraction]'s `facts.url`) is on
+     * the same host as [pageUrl], the WebView's own address. A page can still tamper with what the reader returns
+     * (it runs in the page's JavaScript and the page can patch built-ins), but not make it about another site.
+     */
+    fun isFromPage(extraction: JSONObject, pageUrl: String?): Boolean {
+        val read = host(extraction.optJSONObject("facts")?.optString("url")) ?: return false
+        val shown = host(pageUrl) ?: return false
+        return read == shown
+    }
+
+    private fun host(url: String?): String? {
+        if (url.isNullOrEmpty()) return null
+        return try {
+            URL(url).host.lowercase().trimEnd('.').takeIf { it.isNotEmpty() }
+        } catch (_: Exception) {
+            null
+        }
+    }
 
     sealed interface State {
         data object NotStarted : State

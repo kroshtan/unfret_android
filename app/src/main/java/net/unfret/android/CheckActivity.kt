@@ -74,6 +74,9 @@ class CheckActivity : AppCompatActivity() {
     private var busy = false
     private var pollingSince = 0L
 
+    /** This check's reader's name on the page's `window` (PageReading.newReaderName). */
+    private var readerName = ""
+
     /** The check being read is the free quick check. */
     private var quick = false
 
@@ -306,13 +309,14 @@ class CheckActivity : AppCompatActivity() {
         showQuickOption(false, false)
         action.isEnabled = false
         status.setText(R.string.reading_page)
-        web.evaluateJavascript(bundle + PageReading.START, null)
+        readerName = PageReading.newReaderName()
+        web.evaluateJavascript(PageReading.inject(bundle, readerName), null)
         pollingSince = SystemClock.elapsedRealtime()
         poll()
     }
 
     private fun poll() {
-        web.evaluateJavascript(PageReading.POLL) { raw ->
+        web.evaluateJavascript(PageReading.poll(readerName)) { raw ->
             when (val state = PageReading.parsePoll(raw)) {
                 PageReading.State.Running, PageReading.State.NotStarted -> {
                     if (SystemClock.elapsedRealtime() - pollingSince > READ_TIMEOUT_MS) {
@@ -322,7 +326,9 @@ class CheckActivity : AppCompatActivity() {
                     }
                 }
                 PageReading.State.Gone, is PageReading.State.Failed -> readFailed()
-                is PageReading.State.Done -> send(state.extraction)
+                // Only a reading of the page on screen: not one a page made up about another site.
+                is PageReading.State.Done ->
+                    if (PageReading.isFromPage(state.extraction, web.url)) send(state.extraction) else readFailed()
             }
         }
     }

@@ -57,7 +57,8 @@ see [Building](#building)) and turn on the app's dev-server switch.
   other sites it refers to (a link's site and path, never what follows a `?`). Account menus, greetings, forms and
   their fields, checkout, billing and delivery areas, and any address that isn't the business's own are removed
   first. On a private seller's ad the seller's name is never read.
-- **Sent, only to unfret.net:** the page address, those facts and that text. No pass, no account, no device
+- **Sent, only to unfret.net:** the page address (cleaned as the extension cleans it: no fragment, no tracking,
+  session or e-mail parameters), those facts and that text. No pass, no account, no device
   details (the app identifies itself as `Unfret-Android/<version>`, not your phone's model), no location, no contacts.
 - **Wrong result?** sends that check's request, its result and what you chose (`POST /v1/labels`). A report keeps
   the page it's about, never who sent it. An optional contributor key (32 random bytes, made on the phone, off by

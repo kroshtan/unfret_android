@@ -4,6 +4,7 @@ import org.json.JSONObject
 import org.json.JSONTokener
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -24,6 +25,34 @@ class PageReadingTest {
             PageReading.parsePoll(fromWebView("""{"status":"error","message":"broken page"}""")),
         )
         assertTrue(PageReading.parsePoll("{not json") is PageReading.State.Failed)
+    }
+
+    private fun reading(url: String) = JSONObject().put("facts", JSONObject().put("url", url)).put("text", "Lamp")
+
+    @Test
+    fun `only a reading of the page on screen counts`() {
+        assertTrue(PageReading.isFromPage(reading("https://shop.test/p"), "https://shop.test/p?utm_source=x#top"))
+        assertTrue(PageReading.isFromPage(reading("https://Shop.Test/other"), "https://shop.test/p"))
+        // A page that answers in the reader's place with a well-known shop's address.
+        assertFalse(PageReading.isFromPage(reading("https://www.bol.com/nl/p/1"), "https://fake-shop.test/p"))
+        assertFalse(PageReading.isFromPage(reading("https://shop.test.evil.test/p"), "https://shop.test/p"))
+        // Nothing to compare: not sent.
+        assertFalse(PageReading.isFromPage(reading("https://shop.test/p"), null))
+        assertFalse(PageReading.isFromPage(reading(""), "https://shop.test/p"))
+        assertFalse(PageReading.isFromPage(JSONObject().put("text", "x"), "https://shop.test/p"))
+        assertFalse(PageReading.isFromPage(reading("about:blank"), "about:blank"))
+    }
+
+    @Test
+    fun `each check's reader has its own name`() {
+        val name = PageReading.newReaderName()
+        assertTrue(name, Regex("^__unfret_[0-9a-f]{32}$").matches(name))
+        assertNotEquals(name, PageReading.newReaderName())
+        val script = PageReading.inject("/* bundle */", name)
+        assertTrue(script.startsWith("(function (__unfretReaderName) {\n/* bundle */\n})(\"$name\");"))
+        assertTrue(script.contains("start({ live: true })"))
+        assertTrue(PageReading.poll(name).contains("\"$name\""))
+        assertFalse(PageReading.poll(name).contains("__unfretAndroid"))
     }
 
     @Test
