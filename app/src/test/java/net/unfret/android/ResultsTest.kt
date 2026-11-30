@@ -70,6 +70,10 @@ class ResultsTest {
         assertNull(result.verdict!!.band)
         assertEquals("h", result.verdict!!.headline)
         assertEquals(Band.JUNK_OR_SCAM, result.band)
+        val raised = Risk.parse(JSONObject("""{"level":2,"key":"overpaying","label":"Level 2 · Raised for Environment","because":[],"explanation":"x","raised_by":["environment"]}"""))!!
+        org.junit.Assert.assertEquals("Level 2 · Raised for Environment", raised.label)
+        org.junit.Assert.assertEquals(listOf("environment"), raised.raisedBy)
+        org.junit.Assert.assertEquals(emptyList<String>(), Risk.parse(JSONObject("""{"level":1,"key":"manipulation","label":"x","because":[],"explanation":"x"}"""))!!.raisedBy)
         val none = AnalysisResult.parse(JSONObject("""{"score": 90, "explanation": "x", "verdict": {"headline": "h", "reasons": []}}"""))
         assertEquals(Band.RELIABLE, none.band)
     }

@@ -76,9 +76,12 @@ class ResultView(private val root: View, private val inflater: LayoutInflater) {
             band != null -> context.getString(bandLabel(band))
             else -> context.getString(R.string.result_title)
         }
-        // "Risk level 2 of 4" above the words, so the number in the circle reads on its own.
-        scale.visibility = if (risk != null) View.VISIBLE else View.GONE
-        if (risk != null) {
+        // "Risk level 2 of 4" above the words, so the number in the circle reads on its own; a level a values topic
+        // raised has its own label ("Level 2 · Raised for Environment"), which already names the level.
+        scale.visibility = if (risk != null && risk.raisedBy.isEmpty()) View.VISIBLE else View.GONE
+        if (risk != null && risk.raisedBy.isNotEmpty()) {
+            label.contentDescription = null
+        } else if (risk != null) {
             scale.text = context.getString(R.string.risk_scale, risk.level, Risk.MAX)
             label.contentDescription = "${scale.text}: ${label.text}"
         } else {

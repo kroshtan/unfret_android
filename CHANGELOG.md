@@ -17,7 +17,8 @@
 - **Extra topics** on the home screen: Environment, and Human rights & ethics. Off by default, kept only on the
   phone (not in any backup), and sent with a deep check as plain on/off flags (`values`). A result then shows "Your
   topics": each sourced, dated fact (one that raised the level first) and a line for a topic without any; a fact can
-  raise the risk level one step, never above 2, as the level's explanation says. "Wrong result?" never sends the
+  raise the risk level one step, never above 2, as the level's explanation says; such a level shows its own label
+  ("Level 2 · Raised for Environment", from `risk.raised_by`) without the "Risk level 2 of 4" line. "Wrong result?" never sends the
   topics. Needs a backend with the values checks (an older one ignores the flags).
 
 ## 0.2.0 (2026-11-30)

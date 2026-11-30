@@ -153,6 +153,8 @@ data class Risk(
     val label: String,
     val because: List<Because>,
     val explanation: String,
+    /** The optional values topics that raised the level: then [label] is its own ("Level 2 · Raised for Environment"). */
+    val raisedBy: List<String> = emptyList(),
 ) {
     /** [source]: where the evidence comes from, in words ("Domain registry (RDAP)"); empty from an older server. */
     data class Because(val type: String, val level: Int?, val title: String, val source: String = "")
@@ -190,6 +192,7 @@ data class Risk(
                 // Worst first, whatever order they came in; a finding with no level of its own last.
                 because = because.withIndex().sortedWith(compareBy({ -(it.value.level ?: -1) }, { it.index })).map { it.value },
                 explanation = if (json.isNull("explanation")) "" else json.optString("explanation"),
+                raisedBy = json.optJSONArray("raised_by")?.let { a -> ValuesTopics.known((0 until a.length()).map { a.optString(it) }) }.orEmpty(),
             )
         }
     }
