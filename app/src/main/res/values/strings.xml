@@ -126,7 +126,7 @@
     <string name="band_careful">Think twice</string>
     <string name="band_junk_or_scam">Serious concerns</string>
     <!-- A verdict below "Looks fine" always names a reason: the server's catalogue reason, when a result has none -->
-    <string name="reason_overall_title">Nothing clear-cut</string>
+    <string name="reason_overall_title">Scored lower than most pages</string>
     <string name="reason_overall_detail">Nothing on the page stands out by itself, but taken together it scored lower than most.</string>
     <!-- The risk level: higher is worse. The server's words, for a level without its label -->
     <string name="risk_scale">Risk level %1$d of %2$d</string>
@@ -169,7 +169,6 @@
     <string name="charge_quick">Quick checks read this page only.</string>
     <string name="charge_not_assessed">This page couldn\'t be assessed.</string>
     <string name="charge_repeat">This page was checked recently: this is that result.</string>
-    <string name="charge_free">Deep checks are free.</string>
     <string name="check_checked">nothing to note</string>
     <string name="check_concern">something to note</string>
     <string name="check_not_checked">not checked</string>

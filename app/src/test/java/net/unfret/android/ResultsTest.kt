@@ -294,7 +294,14 @@ class ResultsTest {
             ),
         )
         assertEquals("Deep checks are free.", free.chargeNote)
-        assertEquals(Charge.FREE, free.charge)
+        // Backend 0.16.1 sent that on every shopper's deep check, and 0.2.0 showed it under the level's explanation as
+        // if it were part of the result: a free deep check shows no line, whatever the server says.
+        assertFalse(free.chargeShown)
+        assertNull(free.charge)
+        fun shown(json: String) = AnalysisResult.parse(JSONObject(json)).chargeShown
+        assertTrue(shown("""{"score": 40, "explanation": "x", "charged": false, "free_check": true, "tier": "quick"}"""))
+        assertTrue(shown("""{"score": -1, "explanation": "x", "charged": false, "free_check": true}"""))
+        assertTrue(shown("""{"score": 40, "explanation": "x", "charged": false}"""))
         fun kind(json: String) = AnalysisResult.parse(JSONObject(json)).charge
         assertEquals(Charge.REPEAT, kind("""{"score": 40, "explanation": "x", "charged": false}"""))
         assertEquals(Charge.NOT_ASSESSED, kind("""{"score": -1, "explanation": "x", "charged": false}"""))

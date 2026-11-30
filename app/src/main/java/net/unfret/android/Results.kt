@@ -202,7 +202,7 @@ data class Risk(
 data class RiskFinding(val type: String, val title: String, val level: Int?, val detail: String, val source: String)
 
 /** What a check cost, when the server didn't say it in words (an older server): the same sentences, without a count. */
-enum class Charge { QUICK, NOT_ASSESSED, REPEAT, FREE }
+enum class Charge { QUICK, NOT_ASSESSED, REPEAT }
 
 /**
  * A photo URL the app may load: only the API's own thumbnail proxy (`<base>/v1/images/…`), so the phone never
@@ -231,7 +231,7 @@ data class AnalysisResult(
     val tier: String = "",
     /** True for a free deep check (every shopper's deep check). */
     val freeCheck: Boolean? = null,
-    /** What the check cost, as the server says it ("Deep checks are free."). */
+    /** What the check cost, as the server says it ("Quick checks are free."); none on a free deep check from 0.16.2. */
     val chargeNote: String? = null,
     /** The overall risk level; null from an older server (the band is shown then). */
     val risk: Risk? = null,
@@ -256,10 +256,17 @@ data class AnalysisResult(
         get() = when {
             tier == "quick" -> Charge.QUICK
             !assessed -> Charge.NOT_ASSESSED
-            freeCheck == true -> Charge.FREE
+            freeCheck == true -> null // a free deep check: nothing to say (see [chargeShown])
             charged == false -> Charge.REPEAT
             else -> null
         }
+
+    /**
+     * The line about what the check cost, as the result card shows it: none on a free deep check. Every check in the
+     * app is free, which the home screen and the page screen say; "Deep checks are free." under the level's explanation
+     * (backend 0.16.1's `charge_note`) read as part of the result.
+     */
+    val chargeShown: Boolean get() = !(freeCheck == true && tier != "quick" && assessed)
 
     /** "Wrong result?" is offered: an assessed result with a label token. */
     val reportable: Boolean get() = labelToken != null && assessed
@@ -287,8 +294,8 @@ data class AnalysisResult(
     val positivesFirst: Boolean get() = risk?.let { it.level == 0 } ?: (verdict?.band == Band.RELIABLE)
 
     /**
-     * Whether to show the catalogue's "overall" reason ("Nothing clear-cut"): a verdict below "Looks fine" always names
-     * one. The server always sends one; a result without any (an older server's, without a verdict) doesn't.
+     * Whether to show the catalogue's "overall" reason ("Scored lower than most pages"): a verdict below "Looks fine"
+     * always names one. The server always sends one; a result without any (an older server's, without a verdict) doesn't.
      */
     val needsOverallReason: Boolean get() = band.let { it != null && it != Band.RELIABLE } && reasonsToShow.isEmpty()
 
