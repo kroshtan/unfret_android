@@ -158,7 +158,6 @@
     <string name="charge_quick">Quick checks read this page only.</string>
     <string name="charge_not_assessed">This page couldn\'t be assessed.</string>
     <string name="charge_repeat">This page was checked recently: this is that result.</string>
-    <string name="charge_free">Deep checks are free.</string>
     <string name="check_checked">nothing to note</string>
     <string name="check_concern">something to note</string>
     <string name="check_not_checked">not checked</string>

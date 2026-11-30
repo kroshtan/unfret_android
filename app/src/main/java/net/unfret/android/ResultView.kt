@@ -89,7 +89,7 @@ class ResultView(private val root: View, private val inflater: LayoutInflater) {
             ?: result.explanation
         headline.visibility = if (headline.text.isNullOrEmpty()) View.GONE else View.VISIBLE
         // Right under the headline: a quick check that was asked for as a deep one says why ([note]); otherwise what
-        // the check cost, as a sentence ("Deep checks are free.").
+        // the check cost, as a sentence ("Quick checks are free."), never on a free deep check (it isn't a finding).
         noCheck.text = note ?: chargeLine(result)
         noCheck.visibility = if (noCheck.text.isNullOrEmpty()) View.GONE else View.VISIBLE
         setReportable(result.reportable)
@@ -168,16 +168,21 @@ class ResultView(private val root: View, private val inflater: LayoutInflater) {
         storefront.deepHint(result.deepHint)?.let(::addDeepHint)
     }
 
-    /** What the check cost: the server's sentence, or the app's own words (also in the Play build for one about money). */
-    private fun chargeLine(result: AnalysisResult): String? = storefront.serverWords(result.chargeNote) ?: result.charge?.let {
-        context.getString(
-            when (it) {
-                Charge.QUICK -> R.string.charge_quick
-                Charge.NOT_ASSESSED -> R.string.charge_not_assessed
-                Charge.REPEAT -> R.string.charge_repeat
-                Charge.FREE -> R.string.charge_free
-            },
-        )
+    /**
+     * What the check cost: the server's sentence, or the app's own words (also in the Play build for one about money);
+     * nothing on a free deep check ([AnalysisResult.chargeShown]).
+     */
+    private fun chargeLine(result: AnalysisResult): String? {
+        if (!result.chargeShown) return null
+        return storefront.serverWords(result.chargeNote) ?: result.charge?.let {
+            context.getString(
+                when (it) {
+                    Charge.QUICK -> R.string.charge_quick
+                    Charge.NOT_ASSESSED -> R.string.charge_not_assessed
+                    Charge.REPEAT -> R.string.charge_repeat
+                },
+            )
+        }
     }
 
     private fun countOf(plural: Int, n: Int): String = context.resources.getQuantityString(plural, n, n)
