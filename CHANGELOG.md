@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 (2026-11-30)
 
 - **No "Deep checks are free." in the result.** 0.2.0 showed the server's charge note right under the level's
   explanation, where it read as part of the result. A free deep check now shows no line there, whatever the server
