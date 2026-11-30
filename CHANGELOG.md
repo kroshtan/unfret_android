@@ -1,12 +1,24 @@
 # Changelog
 
-## Unreleased ("Are you the product?", held until after the follow-up release)
+## Held for after the follow-up release: "Are you the product?"
 
-- **Sign-up forms and the cookie banner** (the page reader at unfret_extension@38a1e8a, its branch
+- **Sign-up forms and the cookie banner** (the page reader at unfret_extension@d6b06aa, its branch
   `feature/are-you-the-product`): what each visible sign-up form asks for (by kind, never a value), its checkboxes as
   the page ticks them, its links and the visible text around it, and the cookie banner's text and buttons, for the
   backend's "Are you the product?" checks. Forms in checkout, account and login areas are left out. The extension
   commit moves to the merged one before this is merged.
+
+## Unreleased
+
+- **No "Deep checks are free." in the result.** 0.2.0 showed the server's charge note right under the level's
+  explanation, where it read as part of the result. A free deep check now shows no line there, whatever the server
+  sends (backend 0.16.1 sends that sentence; 0.16.2 sends none); the home and page screens already say checks are
+  free. Quick checks still say "Quick checks are free.".
+- The marks under "What we checked" now follow the risk level (backend 0.16.2, unfret_backend #395): no "!" under
+  "No concerns found", and only the areas of the findings the level names. Nothing changes in the app for this.
+- The level's explanation names what it rests on (backend 0.16.2: "Level 1 because: fake countdown and 2 more.",
+  never "small signs"); when there is nothing to name the server sends none and the app already shows the headline.
+  The fallback reason for a result without any reads "Scored lower than most pages" (was "Nothing clear-cut").
 
 ## 0.2.0 (2026-11-30)
 
