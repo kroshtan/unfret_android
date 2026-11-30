@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased ("Are you the product?", held until after the follow-up release)
+
+- **Sign-up forms and the cookie banner** (the page reader at unfret_extension@38a1e8a, its branch
+  `feature/are-you-the-product`): what each visible sign-up form asks for (by kind, never a value), its checkboxes as
+  the page ticks them, its links and the visible text around it, and the cookie banner's text and buttons, for the
+  backend's "Are you the product?" checks. Forms in checkout, account and login areas are left out. The extension
+  commit moves to the merged one before this is merged.
+
 ## 0.2.0 (2026-11-30)
 
 Free checks: no pass, no account. The Google Play release (`versionCode` 5) of what 0.2.0-beta.1 (`versionCode` 4)

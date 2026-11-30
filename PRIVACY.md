@@ -28,6 +28,13 @@ those areas not even the names in the code are read, and on a private seller's a
 rules keep your own name, address, e-mail address and phone number on your phone; when in doubt, the app strips.
 The page itself is not changed. The code that does this is the browser extension's own.
 
+**What a page asks of you ("Are you the product?").** The app also reads the shop's sign-up forms (a newsletter, a
+"free gift" or "10% off" pop-up) outside checkout, billing, delivery, account and login areas: which kinds of details
+each asks for (an e-mail address, a phone number, card details, …), which it marks as required, its checkboxes as
+the shop ticked them, links to a privacy policy or terms, and the visible text the shop wrote around the form. **Never
+what you typed or ticked.** On a checkout, basket, account or login page no form is read. It also reads the text and
+buttons of the cookie banner. Hidden parts of a form are not read.
+
 ## What is sent, and to whom
 
 Only to the Unfret API (`unfret.net`, hosted in the EU), when you tap "Check this page" or "Quick check": the page
