@@ -6,7 +6,7 @@ import java.security.KeyStore
 
 /**
  * What the app keeps on the phone: whether the intro was accepted (and which version), the contributor key when the
- * user turned it on, and in debug builds which server to use. Nothing about the pages checked, and no pass: checks are
+ * user turned it on, the optional values topics that are on, and in debug builds which server to use. Nothing about the pages checked, and no pass: checks are
  * free and tied to no one. None of it is in a backup (`res/xml/backup_rules.xml`, `res/xml/data_extraction_rules.xml`).
  */
 class AppSettings(context: Context) {
@@ -61,6 +61,16 @@ class AppSettings(context: Context) {
             prefs.edit { if (value == null) remove(CONTRIBUTOR_KEY) else putString(CONTRIBUTOR_KEY, value) }
         }
 
+    /**
+     * The optional values topics that are on ([ValuesTopics]): Environment, Human rights & ethics. Off by default; kept
+     * only on the phone and sent with a deep check as plain on/off flags.
+     */
+    var values: List<String>
+        get() = ValuesTopics.known(prefs.getStringSet(VALUES, emptySet()).orEmpty())
+        set(value) {
+            prefs.edit { putStringSet(VALUES, ValuesTopics.known(value).toSet()) }
+        }
+
     companion object {
         /** `shared_prefs/unfret.xml`: excluded from every backup. */
         const val FILE = "unfret"
@@ -70,7 +80,18 @@ class AppSettings(context: Context) {
         private const val CONSENT_VERSION = 3
         private const val SERVER = "server"
         private const val CONTRIBUTOR_KEY = "contributor_key"
+        private const val VALUES = "values"
     }
+}
+
+/** The optional values topics a deep check can cover besides consumer protection, as the API names them. */
+object ValuesTopics {
+    const val ENVIRONMENT = "environment"
+    const val HUMAN_RIGHTS = "human_rights"
+    val ALL = listOf(ENVIRONMENT, HUMAN_RIGHTS)
+
+    /** The known topics among [topics], in a fixed order. */
+    fun known(topics: Collection<String>): List<String> = ALL.filter { it in topics }
 }
 
 /**

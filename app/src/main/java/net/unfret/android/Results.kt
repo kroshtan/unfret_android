@@ -91,6 +91,8 @@ data class Verdict(
     val deepCheck: DeepCheck? = null,
     /** Part of the check didn't finish (the assessment is degraded): the server's line, shown under the headline. */
     val incomplete: String? = null,
+    /** The optional values topics the check had on, with their facts; null when none was on (or an older server). */
+    val values: Values? = null,
 ) {
     /**
      * For "What we checked: 16 checks in 5 areas": the areas with a check, when every area says how many (their counts
@@ -102,6 +104,41 @@ data class Verdict(
         } else {
             null
         }
+}
+
+/**
+ * The optional values topics of a deep check (`verdict.values`): the topics that were on, each sourced and dated fact
+ * (worst first: one that raised the level, then notes, then positives), and a line per topic with none.
+ */
+data class Values(val topics: List<String>, val findings: List<Finding>, val notFound: List<String>) {
+    /** One fact: [effect] is `raises` (it may raise the level one step, never above 2), `note` or `positive`. */
+    data class Finding(val topic: String, val effect: String, val text: String, val source: String, val date: String)
+
+    companion object {
+        private val ORDER = listOf("raises", "note", "positive")
+
+        fun parse(json: JSONObject?): Values? {
+            if (json == null) return null
+            val topics = ValuesTopics.known(strings(json.optJSONArray("topics")))
+            if (topics.isEmpty()) return null
+            val findings = objects(json.optJSONArray("findings")).mapNotNull { f ->
+                val text = f.optString("text")
+                val effect = f.optString("effect")
+                if (text.isEmpty() || effect !in ORDER) {
+                    null
+                } else {
+                    Finding(f.optString("topic"), effect, text, f.optString("source"), f.optString("date"))
+                }
+            }.sortedBy { ORDER.indexOf(it.effect) }
+            return Values(topics, findings, strings(json.optJSONArray("not_found")))
+        }
+
+        private fun strings(array: JSONArray?): List<String> =
+            if (array == null) emptyList() else (0 until array.length()).mapNotNull { array.optString(it).ifEmpty { null } }
+
+        private fun objects(array: JSONArray?): List<JSONObject> =
+            if (array == null) emptyList() else (0 until array.length()).mapNotNull { array.optJSONObject(it) }
+    }
 }
 
 /**
@@ -330,6 +367,7 @@ data class AnalysisResult(
                 nextStep = json.optJSONObject("next_step")?.let { text(it, "text") }?.takeIf { it.isNotEmpty() },
                 deepCheck = json.optJSONObject("deep_check")?.let(::parseDeepCheck),
                 incomplete = json.optJSONObject("incomplete")?.let { text(it, "text") }?.takeIf { it.isNotEmpty() },
+                values = Values.parse(json.optJSONObject("values")),
                 sameProduct = json.optJSONObject("same_product")?.let { sp ->
                     val image = text(sp, "image")
                     if (image.isEmpty()) {

@@ -303,3 +303,27 @@ class ResultsTest {
         assertNull(AnalysisResult.parse(JSONObject("""{"score": 40, "explanation": "x", "charge_note": null}""")).chargeNote)
     }
 }
+
+/** The optional values topics on a result (`verdict.values`). */
+class ValuesResultTest {
+    @org.junit.Test
+    fun `the topics that were on, their facts worst first, and a line per topic without`() {
+        val result = AnalysisResult.parse(
+            JSONObject(
+                """{"score":60,"explanation":"x","verdict":{"band":"concerns","label":"Worth a look","headline":"x",
+                "reasons":[],"positives":[],"values":{"topics":["environment","human_rights"],"findings":[
+                {"topic":"environment","area":"materials","type":"materials_stated","effect":"note","text":"The page states the materials: 100% cotton.","source":"The page","date":"2026-11-30"},
+                {"topic":"environment","area":"energy_label","type":"energy_label_bottom","effect":"raises","text":"The EU energy label for this model (Lumo Widgets LW-100) is G on a scale of A–G.","source":"EU energy label database (EPREL)","date":"2025-05-01"},
+                {"topic":"environment","effect":"unknown","text":"skipped","source":"x"}],
+                "not_found":["Human rights & ethics: no public data found for this product."]}}}""",
+            ),
+        )
+        val values = result.verdict!!.values!!
+        org.junit.Assert.assertEquals(listOf("environment", "human_rights"), values.topics)
+        org.junit.Assert.assertEquals(listOf("raises", "note"), values.findings.map { it.effect })
+        org.junit.Assert.assertEquals("2025-05-01", values.findings[0].date)
+        org.junit.Assert.assertEquals(listOf("Human rights & ethics: no public data found for this product."), values.notFound)
+        val none = AnalysisResult.parse(JSONObject("""{"score":60,"explanation":"x","verdict":{"band":"concerns","label":"x","headline":"x","reasons":[],"positives":[]}}"""))
+        org.junit.Assert.assertNull(none.verdict!!.values)
+    }
+}

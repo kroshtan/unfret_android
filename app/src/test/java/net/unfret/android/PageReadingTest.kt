@@ -44,6 +44,15 @@ class PageReadingTest {
     }
 
     @Test
+    fun `a deep check sends the values topics that are on, a quick check never`() {
+        val extraction = JSONObject().put("facts", JSONObject().put("url", "https://shop.test/p")).put("text", "Lamp")
+        val deep = AnalyzeRequest.fromExtraction(extraction, values = listOf("human_rights", "politics", "environment"))
+        assertEquals("""["environment","human_rights"]""", deep.getJSONArray("values").toString())
+        assertFalse(AnalyzeRequest.fromExtraction(extraction, quick = true, values = listOf("environment")).has("values"))
+        assertFalse(AnalyzeRequest.fromExtraction(extraction, values = emptyList()).has("values"))
+    }
+
+    @Test
     fun `the request is the extension's`() {
         val facts = JSONObject("""{"platform":"generic","url":"https://shop.test/p?v=1","title":"Lamp","price":19.99,"rating":4.5,"review_count":12,"reviews":[],"seller_profile":null,"markup_names":["jdgm-widget","data-dsers-product"],"external_refs":["cdn.jdgm.io","supplier.test/p/1"]}""")
         val body = AnalyzeRequest.fromExtraction(JSONObject().put("facts", facts).put("text", "Glow lamp\nIn stock"))

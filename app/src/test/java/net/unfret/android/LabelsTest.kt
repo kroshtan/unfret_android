@@ -40,6 +40,9 @@ class LabelsTest {
         assertFalse(sentRequest.has("proof_of_work"))
         assertEquals(JSONObject(request.toString()).apply { remove("proof_of_work") }.toString(), sentRequest.toString())
         assertTrue(request.has("proof_of_work")) // the caller's copy is left as it was
+        // The values topics a check had on are never part of a report.
+        val withTopics = LabelReport(token = "t", request = JSONObject(request.toString()).put("values", org.json.JSONArray(listOf("environment"))), level = 1)
+        assertFalse(withTopics.body().getJSONObject("request").has("values"))
         assertEquals(2, body.getInt("level"))
         assertEquals("pushy_copy", body.getJSONArray("wrong").getString(0))
         assertEquals("The countdown is real: it's a one-day sale.", body.getString("comment"))

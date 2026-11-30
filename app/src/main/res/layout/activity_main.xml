@@ -136,6 +136,67 @@
                     android:text="@string/free_line"
                     android:textAppearance="@style/TextAppearance.Unfret.Body" />
 
+                <!-- Extra topics: the optional values checks (kept on the phone, sent with a deep check). -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/values_card_title"
+                            android:textAppearance="@style/TextAppearance.Unfret.Title" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/values_card_body"
+                            android:textAppearance="@style/TextAppearance.Unfret.Body" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/values_environment"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:minHeight="48dp"
+                            android:text="@string/values_environment" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/values_environment_about"
+                            android:textAppearance="@style/TextAppearance.Unfret.Small" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/values_human_rights"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:minHeight="48dp"
+                            android:text="@string/values_human_rights" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/values_human_rights_about"
+                            android:textAppearance="@style/TextAppearance.Unfret.Small" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/values_privacy"
+                            android:textAppearance="@style/TextAppearance.Unfret.Small" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <!-- Reports ("Wrong result?") and the optional contributor key. -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"

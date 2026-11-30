@@ -1,5 +1,6 @@
 package net.unfret.android
 
+import org.json.JSONArray
 import org.json.JSONObject
 import org.json.JSONTokener
 
@@ -64,10 +65,10 @@ object AnalyzeRequest {
 
     /**
      * `{url: facts.url, page_facts: facts, page_content?: text}` from the reader's `{facts, text}`, and `tier: "quick"`
-     * for the free quick check ([quick]; a deep check sends no tier, the server's default). Nothing is added: no
-     * device, no language, nothing about the user.
+     * for the free quick check ([quick]; a deep check sends no tier, the server's default), and a deep check's values
+     * topics that are on ([values]). Nothing else is added: no device, no language, nothing about the user.
      */
-    fun fromExtraction(extraction: JSONObject, quick: Boolean = false): JSONObject {
+    fun fromExtraction(extraction: JSONObject, quick: Boolean = false, values: List<String> = emptyList()): JSONObject {
         val facts = extraction.optJSONObject("facts") ?: throw IllegalArgumentException("no page facts")
         val url = facts.optString("url")
         require(SharedLink.isWebAddress(url)) { "the page has no web address" }
@@ -75,6 +76,9 @@ object AnalyzeRequest {
         val upload = capped(extraction.optString("text"))
         if (upload.isNotEmpty()) body.put("page_content", upload)
         if (quick) body.put("tier", "quick")
+        // The optional values topics that are on: a deep check only, plain on/off flags.
+        val topics = ValuesTopics.known(values)
+        if (!quick && topics.isNotEmpty()) body.put("values", JSONArray(topics))
         return body
     }
 

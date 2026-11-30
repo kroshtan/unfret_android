@@ -371,7 +371,7 @@ class CheckActivity : AppCompatActivity() {
                         // The free deep check's proof of work, on this worker thread (ProofOfWork spreads it over the
                         // phone's cores); the screen closing interrupts it.
                         api.deepCheck(
-                            AnalyzeRequest.fromExtraction(extraction),
+                            AnalyzeRequest.fromExtraction(extraction, values = settings.values),
                             solve = { challenge ->
                                 runOnUiThread { if (!isDestroyed) status.setText(R.string.solving) }
                                 ProofOfWork.solve(challenge.challenge, challenge.bits)

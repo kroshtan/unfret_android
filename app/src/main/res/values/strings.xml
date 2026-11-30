@@ -23,6 +23,17 @@
 
 
 
+    <!-- Extra topics: the optional values checks -->
+    <string name="values_card_title">Extra topics</string>
+    <string name="values_card_body">A deep check covers consumer protection: the product, your money and your data. It can also check these topics. Only facts with a public source count, such as the EU energy label, the EU Ecolabel, forced-labor and sanctions lists, or what the page itself states. A fact can raise the risk level by one step, never above level 2; most products have no data, and then nothing changes.</string>
+    <string name="values_environment">Environment</string>
+    <string name="values_environment_about">Energy label, repairability, certifications, materials, generic \"eco\" claims, and how far the product ships.</string>
+    <string name="values_human_rights">Human rights &amp; ethics</string>
+    <string name="values_human_rights_about">The company behind the offer on the US forced-labor or sanctions lists.</string>
+    <string name="values_privacy">Kept only on this phone. A deep check sends which topics are on, and nothing else; Unfret doesn\'t keep it.</string>
+    <!-- "Your topics: Environment · Human rights & ethics" -->
+    <string name="values_title">Your topics: %1$s</string>
+
     <!-- Your reports, and the optional contributor key -->
     <string name="reports_title">Your reports</string>
     <string name="reports_body">When Unfret gets a page wrong, tap Wrong result? under the result. A report keeps the page it\'s about, never who sent it.</string>

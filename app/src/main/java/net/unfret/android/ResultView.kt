@@ -141,6 +141,7 @@ class ResultView(private val root: View, private val inflater: LayoutInflater) {
             addReasons(reasons)
             addPositives(positives)
         }
+        verdict?.values?.let(::addValues)
         verdict?.nextStep?.let { step ->
             val view = inflater.inflate(R.layout.item_next_step, sections, false)
             view.findViewById<TextView>(R.id.step_text).text = step
@@ -261,6 +262,29 @@ class ResultView(private val root: View, private val inflater: LayoutInflater) {
         if (positives.isEmpty()) return
         addHeading(context.getString(R.string.positives_title))
         for (positive in positives) addItem(positive.title, positive.detail, positive.source, R.color.good, null)
+    }
+
+    /** The optional values topics that were on: each fact with its source and date, and a line per topic without. */
+    private fun addValues(values: Values) {
+        val names = values.topics.map {
+            context.getString(if (it == ValuesTopics.ENVIRONMENT) R.string.values_environment else R.string.values_human_rights)
+        }
+        addHeading(context.getString(R.string.values_title, names.joinToString(" · ")))
+        for (f in values.findings) {
+            val colour = when (f.effect) {
+                "raises" -> R.color.care
+                "positive" -> R.color.good
+                else -> R.color.note
+            }
+            val source = if (f.date.isEmpty()) f.source else "${f.source}, ${f.date}"
+            addItem(f.text, "", source, colour, null)
+        }
+        for (line in values.notFound) {
+            val view = TextView(context)
+            view.text = line
+            view.setTextAppearance(R.style.TextAppearance_Unfret_Small)
+            sections.addView(view)
+        }
     }
 
     private fun addHeading(text: String) {

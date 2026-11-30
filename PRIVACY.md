@@ -46,8 +46,12 @@ When a check screen opens, the app asks `unfret.net` whether free deep checks ar
 A result that found the same product on another shop shows both photos as small thumbnails, which the app loads
 from `unfret.net` itself (`/v1/images/…`): your phone never contacts the other shop.
 
+**Extra topics (optional, off by default).** If you turn on Environment or Human rights & ethics on the home screen,
+a deep check also sends which of them are on (`values`), as plain on/off flags and nothing else. Unfret uses them for
+that one answer and keeps them nowhere: not with the result, not with a report.
+
 **Wrong result?** If you tap it under a result and send a report, the app sends `unfret.net` that one check's
-request (the page address, product facts and text it sent), the result, the level you think is right, the findings
+request (the page address, product facts and text it sent, without the Extra topics), the result, the level you think is right, the findings
 you marked wrong or missing, and what you typed, if anything (`POST /v1/labels`). The report keeps the page it is
 about, with personal details removed, **never who sent it**: no account, no device identifier, and the server keeps
 no IP address or time of day with it. Nothing is sent until you tap "Send report".
@@ -70,7 +74,8 @@ whatever you do there is covered by the website's policy, not by the app.
 ## What is stored on your phone
 
 - that you accepted the intro screen (and, in test builds only, which server to use);
-- your contributor key, only if you turned it on.
+- your contributor key, only if you turned it on;
+- which Extra topics are on (Environment, Human rights & ethics), only if you turned any on.
 
 Nothing about the pages you check. The built-in browser starts empty for every page; when you close it, its
 cookies, site storage, cache and other files are deleted and its process ends. Results are shown, never saved.

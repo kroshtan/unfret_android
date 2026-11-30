@@ -56,6 +56,17 @@ class MainActivity : AppCompatActivity() {
         contributorSwitch.isChecked = settings.contributorKey != null
         contributorSwitch.setOnCheckedChangeListener { _, on -> if (on) startContributing() else askStopContributing() }
         contributorHandle.setOnClickListener { askHandle() }
+        // Extra topics: each switch saves at once; a deep check sends the topics that are on.
+        for ((id, topic) in listOf(
+            R.id.values_environment to ValuesTopics.ENVIRONMENT,
+            R.id.values_human_rights to ValuesTopics.HUMAN_RIGHTS,
+        )) {
+            val switch = findViewById<MaterialSwitch>(id)
+            switch.isChecked = topic in settings.values
+            switch.setOnCheckedChangeListener { _, on ->
+                settings.values = if (on) settings.values + topic else settings.values - topic
+            }
+        }
         findViewById<MaterialButton>(R.id.leaderboard).setOnClickListener { showLeaderboard() }
         for (id in intArrayOf(R.id.intro_title, R.id.check_title, R.id.reports_title)) {
             ViewCompat.setAccessibilityHeading(findViewById(id), true)
