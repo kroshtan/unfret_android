@@ -8,6 +8,9 @@
   free. Quick checks still say "Quick checks are free.".
 - The marks under "What we checked" now follow the risk level (backend 0.16.2, unfret_backend #395): no "!" under
   "No concerns found", and only the areas of the findings the level names. Nothing changes in the app for this.
+- The level's explanation names what it rests on (backend 0.16.2: "Level 1 because: fake countdown and 2 more.",
+  never "small signs"); when there is nothing to name the server sends none and the app already shows the headline.
+  The fallback reason for a result without any reads "Scored lower than most pages" (was "Nothing clear-cut").
 
 ## 0.2.0 (2026-11-30)
 
