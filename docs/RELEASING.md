@@ -204,7 +204,7 @@ APK" workflow uploads each release's app bundle itself ("Releasing on Google Pla
    (Play Console's "use an existing app signing key", exported with Google's PEPK tool) and make a separate *upload*
    key (a lost upload key can be reset). If Play generates its own signing key instead, the two kinds of install
    can't update each other: say so on unfret.net/android when the app is listed.
-3. Store listing from the README; its images (icon, feature graphic, phone screenshots of the play build) are in
+3. Store listing from [store/play/listing.en-US.md](../store/play/listing.en-US.md); its images (icon, feature graphic, phone screenshots of the play build) are in
    [store/play/](../store/play/README.md). Privacy policy URL: publish [PRIVACY.md](../PRIVACY.md) on unfret.net.
    Data safety form: see "Data safety" below. Content rating questionnaire; target audience adults.
 4. Payments and donations: the Play build is the `play` build type (`Storefront`). Every check is free and nothing
@@ -227,20 +227,23 @@ pass. Re-check it whenever what the app sends changes (PRIVACY.md is the source)
 
 - **Does the app collect or share user data?** Yes, collects; nothing is shared with third parties. All of it is
   encrypted in transit (HTTPS only).
-- **Identifiers: none.** No pass, no account, no device or advertising ID, no App Set ID, no Play Integrity or other
-  attestation. Checks are tied to no one. (Unfret's server counts checks per network for a short time against abuse;
+- **Accounts: the app doesn't allow creating an account.** No pass, no sign-in.
+- **Identifiers: only the optional contributor key** (below, "Device or other IDs"). No advertising ID, no App Set ID,
+  no Play Integrity or other attestation. Checks are tied to no one. (Unfret's server counts checks per network for a short time against abuse;
   the app sends nothing for it. Declare it only if Google's form counts the IP address the server sees.)
-- **Web browsing / "Other user-generated content": the page the user chooses to check** (its address, product
-  facts and visible text, personal details removed on the phone). Collected, not shared, for app functionality;
-  required for a check; processed to answer and not kept with anything that names the user.
-- **"Wrong result?" reports keep the page**, with personal details removed, and what the user chose and typed
-  (level, findings, optional explanation): collected, optional (the user sends each one), for app functionality and
-  to improve the service (developer communications: no). A report never keeps who sent it.
+- **Web browsing history: the page the user chooses to check** (its address, product facts and visible text,
+  personal details removed on the phone). Collected, not shared; required, for app functionality, not ephemeral. Not
+  kept with anything that names the user.
+- **"Wrong result?" reports: "Other user-generated content"**: the page, with personal details removed, and what the
+  user chose and typed (level, findings, optional comment). Collected, not shared; optional (the user sends each
+  one), for app functionality and analytics, not ephemeral (developer communications: no). A report never keeps who
+  sent it.
 - **Optional contributor key** (off by default): a random key made on the phone, sent only with reports and contributor
-  calls, never with a check, with an optional leaderboard name the user picks. If Google's form asks: "User IDs",
-  optional, for app functionality, deletable in the app (turning it off asks the server to forget the profile).
+  calls, never with a check, with an optional leaderboard name the user picks. Declared as **"Device or other IDs"**
+  (a random ID the app makes per install): optional, for app functionality, not shared, not ephemeral; deletable in
+  the app (turning it off asks the server to forget the profile).
 - **Not collected:** location, contacts, personal info (name, e-mail, phone), financial info, photos, files, app
-  activity, crash logs or diagnostics, device IDs. No ads, no analytics.
+  activity, crash logs or diagnostics, advertising or hardware device IDs. No ads, no analytics SDK.
 - **Deletion:** nothing is stored on the phone but the intro's yes and the contributor key (if on); uninstalling
   removes both. Users can ask hello@unfret.net to delete data (the form's deletion URL: the privacy policy).
 

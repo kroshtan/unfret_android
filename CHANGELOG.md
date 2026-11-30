@@ -6,6 +6,15 @@ Free checks: no pass, no account. The Google Play release (`versionCode` 5) of w
 brought to unfret.net/android first; nothing changed in the app since the beta. Needs unfret.net on the backend release
 with free checks for shoppers (0.16.0). Since 0.1.0:
 
+- **Buyer-protection credit again: `page_facts.payment_offered`** (the page reader at unfret_extension@e22af37,
+  extension #81). The backend now counts a card, PayPal or another protected method as recourse only when the page
+  shows it as offered, and the app didn't send that, so every check from the app lost the credit and scored riskier
+  than it should. The reader now sends the methods in a visible payment-methods area (the payment icons) and in the
+  page's structured data (`paymentAccepted`, `acceptedPaymentMethod`), read as the server reads a page it fetches.
+  `payment_methods` is read from visible text only, so hidden "Visa" or "PayPal" text no longer counts. The same
+  refresh brings `page_facts.stock_left` (the first "only N left" claim's count), as the extension sends it. Both
+  need backend 0.16.0, which this release already requires.
+
 - **Store screenshots for free checks** (`make play-store-images`, store/play/README.md): the home screen, a shared
   page, risk levels 4 (with the findings behind it), 3, 2 and 0, and "Wrong result?"; no pass, packs or balance. The
   stand-in for unfret.net answers the free-check calls (price list, proof of work, catalogue, results by shop); the
@@ -104,6 +113,10 @@ with free checks for shoppers (0.16.0). Since 0.1.0:
 - The reason shown for a result without any (an older server's) is the server's own "overall" reason in its new
   words, "Nothing clear-cut", instead of "Several small signals". The server now counts and names the small signs
   itself ("Two small signs: …"), and marks their areas in "What we checked".
+- **Google Play listing texts** (`store/play/listing.en-US.md`, new): the name, short description ("Check a shop or ad
+  before you pay. Free, no account.") and full description, which leads with the consumer protection question and the
+  risk level from 0 to 4; fake shops, fake discounts and dropshipping are examples further down. Nothing about
+  donating, buying checks or prices.
 
 ## 0.1.0 (2026-11-20)
 
