@@ -28,7 +28,11 @@ const out = join(here, "..", "app", "src", "main", "assets", "unfret-extract.js"
 const result = await build({
   absWorkingDir: here,
   entryPoints: [join(here, "entry.ts")],
-  alias: { "@unfret/extract": join(extension, "src", "extract", "index.ts") },
+  // The extractor, and the extension's address scrub (`checkedUrl`), both from the same pinned commit.
+  alias: {
+    "@unfret/extract": join(extension, "src", "extract", "index.ts"),
+    "@unfret/urls": join(extension, "src", "shared", "urls.ts"),
+  },
   bundle: true,
   format: "iife",
   // Android System WebView updates itself; Chrome 100 (2022) leaves room for phones that haven't in a while.

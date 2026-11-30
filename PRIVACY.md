@@ -31,7 +31,8 @@ The page itself is not changed. The code that does this is the browser extension
 ## What is sent, and to whom
 
 Only to the Unfret API (`unfret.net`, hosted in the EU), when you tap "Check this page" or "Quick check": the page
-address, and the product facts and text described above. **Nothing that identifies you**: no pass, no account, no
+address (without the part after `#` and without tracking, session or e-mail parameters such as `utm_source`, as
+the browser extension sends it), and the product facts and text described above. **Nothing that identifies you**: no pass, no account, no
 e-mail, no device identifier (no Android ID, advertising ID, App Set ID or Play Integrity). Requests name the app and
 its version (`Unfret-Android/0.2.0`), not your phone.
 

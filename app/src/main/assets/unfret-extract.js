@@ -3981,12 +3981,148 @@
     return { facts, text: cleanText(doc.querySelector("body") ?? doc.documentElement) };
   }
 
+  // unfret_extension/src/shared/urls.ts
+  var TRACKING_PARAMS = /* @__PURE__ */ new Set([
+    // ad clicks and campaigns
+    "gclid",
+    "gbraid",
+    "wbraid",
+    "dclid",
+    "fbclid",
+    "msclkid",
+    "yclid",
+    "ttclid",
+    "twclid",
+    "li_fat_id",
+    "epik",
+    "s_kwcid",
+    "ef_id",
+    "igshid",
+    "igsh",
+    "mc_cid",
+    "mc_eid",
+    "_ga",
+    "_gl",
+    "_hsenc",
+    "_hsmi",
+    "mkt_tok",
+    "oly_anon_id",
+    "oly_enc_id",
+    "vero_id",
+    "vero_conv",
+    "rb_clickid",
+    "irclickid",
+    "cjevent",
+    "awc",
+    "sscid",
+    "ranmid",
+    "raneaid",
+    "ransiteid",
+    "wickedid",
+    // referrals and affiliate tags
+    "ref",
+    "ref_",
+    "ref_src",
+    "ref_url",
+    "referrer",
+    "tag",
+    "aff_id",
+    "affid",
+    "linkcode",
+    "linkid",
+    "ascsubtag",
+    "creativeasin",
+    "si",
+    "spm",
+    "scm",
+    "srsltid",
+    // Amazon's search and placement trail (the product is the path's ASIN)
+    "pd_rd_i",
+    "pd_rd_r",
+    "pd_rd_w",
+    "pd_rd_wg",
+    "pf_rd_i",
+    "pf_rd_m",
+    "pf_rd_p",
+    "pf_rd_r",
+    "pf_rd_s",
+    "pf_rd_t",
+    "psc",
+    "qid",
+    "sr",
+    "keywords",
+    "crid",
+    "sprefix",
+    "dib",
+    "dib_tag",
+    "content-id"
+  ]);
+  var TRACKING_PREFIXES = ["utm_", "hsa_"];
+  var PRIVATE_PARAMS = /* @__PURE__ */ new Set([
+    "token",
+    "access_token",
+    "auth_token",
+    "id_token",
+    "reset_token",
+    "auth",
+    "secret",
+    "api_key",
+    "apikey",
+    "password",
+    "pwd",
+    "session",
+    "sessionid",
+    "session_id",
+    "sid",
+    "oscsid",
+    "phpsessid",
+    "jsessionid",
+    "cfid",
+    "cftoken",
+    "email",
+    "e-mail",
+    "e_mail",
+    "email_address"
+  ]);
+  var PRIVATE_VALUE_RE = /[^\s@/?#&=]+(?:@|%40)[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}|uf[kr]_[a-z2-7]{6,}/iu;
+  function isDroppedParam(name, value = "") {
+    const lowered = name.toLowerCase();
+    return TRACKING_PARAMS.has(lowered) || PRIVATE_PARAMS.has(lowered) || TRACKING_PREFIXES.some((prefix) => lowered.startsWith(prefix)) || PRIVATE_VALUE_RE.test(value);
+  }
+  function decoded(part) {
+    try {
+      return decodeURIComponent(part.replaceAll("+", " "));
+    } catch {
+      return part;
+    }
+  }
+  function checkedUrl(url) {
+    let parsed;
+    try {
+      parsed = new URL(url);
+    } catch {
+      return url.split("#", 1)[0] ?? "";
+    }
+    parsed.hash = "";
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return parsed.toString();
+    parsed.username = "";
+    parsed.password = "";
+    parsed.pathname = parsed.pathname.replace(/;jsessionid=[^/]*/giu, "");
+    const kept = parsed.search.slice(1).split("&").filter((pair) => {
+      if (!pair) return false;
+      const [name = "", ...rest] = pair.split("=");
+      return !isDroppedParam(decoded(name), decoded(rest.join("=")));
+    });
+    parsed.search = kept.length > 0 ? `?${kept.join("&")}` : "";
+    return parsed.toString();
+  }
+
   // entry.ts
   var state = null;
-  window.__unfretAndroid = {
+  var androidReader = {
     start(options = { live: true }) {
       state = { status: "running" };
-      extractPage(document, location.href, options).then(
+      extractPage(document, checkedUrl(location.href), options).then(
         (result) => {
           state = { status: "done", result };
         },
@@ -3999,4 +4135,13 @@
       return JSON.stringify(state);
     }
   };
+  if (typeof __unfretReaderName !== "string" || !/^__unfret_[0-9a-f]{32}$/u.test(__unfretReaderName)) {
+    throw new Error("the page reader needs its name (PageReading.inject)");
+  }
+  Object.defineProperty(window, __unfretReaderName, {
+    value: Object.freeze(androidReader),
+    writable: false,
+    configurable: false,
+    enumerable: false
+  });
 })();

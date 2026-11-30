@@ -9,7 +9,7 @@ esbuild (the extension's pinned version, 0.28.2) into one readable file,
 | File | What |
 | --- | --- |
 | `EXTENSION_COMMIT` | the extension commit the bundle is built from |
-| `entry.ts` | `window.__unfretAndroid.start()` runs `extractPage(document, location.href, { live: true })` (the extension's call); `poll()` returns the state as JSON, because `evaluateJavascript` can't wait for a promise |
+| `entry.ts` | defines the reader on `window` under a random name the app picks for each check (read-only); its `start()` runs `extractPage(document, checkedUrl(location.href), { live: true })` (the extension's call, with the extension's address scrub from `src/shared/urls.ts` at the same commit); `poll()` returns the state as JSON, because `evaluateJavascript` can't wait for a promise |
 | `build.mjs` | the bundler (`--check` compares with the committed bundle) |
 | `fetch-extension.sh` | puts the source at that commit in `.extension/` (git-ignored), from the forge's archive |
 | `test.mjs` | runs the bundle the way the app does over the extension's fixture pages (jsdom): the same PageFacts as the extension's parity expectations, and none of the planted personal details |

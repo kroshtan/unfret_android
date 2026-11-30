@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **The page address is cleaned before it is sent**, as the browser extension cleans it (its `checkedUrl`, from
+  `src/shared/urls.ts` at the same pinned commit, unfret_extension@e22af37): no fragment, user name or password, and
+  no tracking, session or e-mail parameters (`utm_*`, `gclid`, `token`, `email`, …). Until now the app sent the
+  address exactly as the page had it, in `url` and `page_facts.url`. The extractor itself is unchanged.
+- **A page can't answer in the reader's place.** The reader now gets a new random name on the page's `window` for
+  every check (read-only, so the page can't replace it), and the app only sends a reading whose address is on the
+  host the WebView shows. Before, a page could define the fixed `__unfretAndroid` itself and answer with another
+  shop's address and facts.
+
 ## 0.2.1 (2026-11-30)
 
 - **No "Deep checks are free." in the result.** 0.2.0 showed the server's charge note right under the level's
