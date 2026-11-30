@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- **No "Deep checks are free." in the result.** 0.2.0 showed the server's charge note right under the level's
+  explanation, where it read as part of the result. A free deep check now shows no line there, whatever the server
+  sends (backend 0.16.1 sends that sentence; 0.16.2 sends none); the home and page screens already say checks are
+  free. Quick checks still say "Quick checks are free.".
+- The marks under "What we checked" now follow the risk level (backend 0.16.2, unfret_backend #395): no "!" under
+  "No concerns found", and only the areas of the findings the level names. Nothing changes in the app for this.
+- The level's explanation names what it rests on (backend 0.16.2: "Level 1 because: fake countdown and 2 more.",
+  never "small signs"); when there is nothing to name the server sends none and the app already shows the headline.
+  The fallback reason for a result without any reads "Scored lower than most pages" (was "Nothing clear-cut").
+
 ## 0.2.0 (2026-11-30)
 
 Free checks: no pass, no account. The Google Play release (`versionCode` 5) of what 0.2.0-beta.1 (`versionCode` 4)
