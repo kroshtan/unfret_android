@@ -297,6 +297,15 @@ PLAY_SERVICE_ACCOUNT_FILE=~/kroshtan_secrets/unfret-play-service-account.json \
   scripts/play-upload.py --track production --dry-run dist/release/unfret-<version>.aab
 ```
 
+### The Play listing text
+
+Actions → **Update the Play listing** (`.forgejo/workflows/play-listing.yaml`, by hand, dry run by default) runs
+`scripts/play-listing.py`: in one edit it reads the en-US store listing, patches only the fields that differ from
+[store/play/listing.en-US.md](../store/play/listing.en-US.md) (the code blocks under "App name", "Short description"
+and "Full description": `title`, `shortDescription`, `fullDescription`), and commits, so Play reviews the change as
+one made in Play Console. The video, images and other languages are left alone; nothing to change sends nothing. A
+dry run reads the listing, prints what would change and deletes the edit. It uses `PLAY_SERVICE_ACCOUNT_JSON`.
+
 ### The upload key
 
 Play checks every app bundle uploaded against the upload key's certificate, then signs the APKs it serves with the
