@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **The level decides what shows, not the band.** With a risk level, how many reasons show (one at level 0, all
+  above) and whether the "overall" reason is needed follow the level; the band only decides this for an older
+  server's result without a level. The "overall" reason reads "Several small things together" (was "Scored lower
+  than most pages"). No score or band is shown next to a level.
 - **The page address is cleaned before it is sent**, as the browser extension cleans it (its `checkedUrl`, from
   `src/shared/urls.ts` at the same pinned commit, unfret_extension@e22af37): no fragment, user name or password, and
   no tracking, session or e-mail parameters (`utm_*`, `gclid`, `token`, `email`, …). Until now the app sent the
