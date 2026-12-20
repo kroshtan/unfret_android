@@ -111,7 +111,14 @@ def main() -> None:
             "(Play Console, Publishing overview)"
         )
     except up.PlayError as e:
-        up.fail(str(e))
+        message = str(e)
+        if ":commit: HTTP 403" in message:
+            message += (
+                " (the service account may change releases but not the store listing: Play Console → Users and "
+                "permissions → the service account → App permissions → Unfret → tick \"Manage store presence\"; "
+                "docs/RELEASING.md, \"The Play listing text\")"
+            )
+        up.fail(message)
     finally:
         if edit:
             try:
