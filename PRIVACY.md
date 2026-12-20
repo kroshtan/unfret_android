@@ -41,6 +41,11 @@ its version (`Unfret-Android/0.2.0`), not your phone.
 answer with the check. The puzzle names no one. To keep free checks fair the server also counts checks per network
 for a short time, as described at <https://unfret.net/privacy>; the app sends nothing for that.
 
+**Add-ons (optional, off by default).** If you turn on Environment, Ethics or Data on the home screen, a deep check
+also sends which of them are on (`addons`): three on/off switches, nothing else, never stored. They use what the check
+already sends; with Data on, the server also reads the shop's own privacy policy (the shop sees the server, not you).
+Details at <https://unfret.net/privacy>.
+
 When a check screen opens, the app asks `unfret.net` whether free deep checks are paused for today
 (`GET /v1/pricing`), with nothing about you.
 
@@ -71,7 +76,8 @@ whatever you do there is covered by the website's policy, not by the app.
 ## What is stored on your phone
 
 - that you accepted the intro screen (and, in test builds only, which server to use);
-- your contributor key, only if you turned it on.
+- your contributor key, only if you turned it on;
+- which add-ons are on, only if you turned one on.
 
 Nothing about the pages you check. The built-in browser starts empty for every page; when you close it, its
 cookies, site storage, cache and other files are deleted and its process ends. Results are shown, never saved.

@@ -164,6 +164,7 @@ class ResultView(private val root: View, private val inflater: LayoutInflater) {
             )
             for (item in checklist) addCheck(item)
         }
+        result.addons?.let(::addAddOns)
         // The Google Play build: never a donate button.
         storefront.deepHint(result.deepHint)?.let(::addDeepHint)
     }
@@ -260,6 +261,39 @@ class ResultView(private val root: View, private val inflater: LayoutInflater) {
             val description = if (level == null) said else context.getString(R.string.risk_finding_described, level, said)
             addItem(finding.title, finding.detail, finding.source, colour, description)
         }
+    }
+
+    /**
+     * The turned-on add-ons, as the website shows them: the consumer protection level before them and each add-on's
+     * own level (or "Not enough data"), then each one's facts with their source and date.
+     */
+    private fun addAddOns(addons: AddOns) {
+        addHeading(context.getString(R.string.addons_result_title))
+        addons.protection?.let { addAddOnLine(context.getString(R.string.addons_protection), it.level, it.label, "") }
+        // An add-on without facts to list says why under its line ("The page names no company by its legal name.").
+        for (addon in addons.results) {
+            addAddOnLine(addon.name, addon.level, addon.label, if (addon.findings.isEmpty()) addon.explanation else "")
+        }
+        for (addon in addons.results) {
+            if (addon.findings.isEmpty()) continue
+            addHeading(addon.name)
+            for (fact in addon.findings) {
+                val colour = when (fact.effect) {
+                    "concern" -> R.color.care
+                    "positive" -> R.color.good
+                    else -> R.color.muted
+                }
+                val source = if (fact.date.isEmpty()) fact.source else context.getString(R.string.addon_finding_source, fact.source, fact.date)
+                addItem(fact.text, "", source, colour, null)
+            }
+        }
+    }
+
+    private fun addAddOnLine(name: String, level: Int?, label: String, detail: String) {
+        val colour = if (level == null) R.color.muted else levelColours(level).first
+        val title = context.getString(R.string.addon_line, name, label)
+        val said = if (level == null) title else context.getString(R.string.addon_level_described, name, level, label)
+        addItem(title, detail, "", colour, if (detail.isEmpty()) said else "$said. $detail")
     }
 
     private fun addPositives(positives: List<Positive>) {

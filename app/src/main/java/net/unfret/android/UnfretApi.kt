@@ -1,5 +1,6 @@
 package net.unfret.android
 
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedReader
 import java.io.Closeable
@@ -138,11 +139,12 @@ class UnfretApi(private val base: String, private val transport: Transport, priv
      * A free deep check of [page] (the analysed request without a tier): a challenge, solved by [solve] (blocking,
      * off the main thread), then the check with its `proof_of_work`. A refused or expired challenge (400
      * `BAD_CHALLENGE`, 428 `PROOF_OF_WORK_REQUIRED`) is fetched and solved once more. A paused challenge is never
-     * solved: it throws [ApiError] `FREE_CHECKS_PAUSED`, as the check would. Returns the result and the request
-     * exactly as sent.
+     * solved: it throws [ApiError] `FREE_CHECKS_PAUSED`, as the check would. [addons]: the add-ons turned on, sent as
+     * `addons` when any. Returns the result and the request exactly as sent.
      */
     fun deepCheck(
         page: JSONObject,
+        addons: List<String> = emptyList(),
         solve: (DeepChallenge) -> String,
         onSolved: () -> Unit = {},
         onStep: (Step) -> Unit = {},
@@ -158,6 +160,8 @@ class UnfretApi(private val base: String, private val transport: Transport, priv
                 "proof_of_work",
                 JSONObject().put("challenge", challenge.challenge).put("solution", solution),
             )
+            // The add-ons turned on in the app's settings: deep checks only.
+            AddOns.valid(addons).takeIf { it.isNotEmpty() }?.let { body.put("addons", JSONArray(it)) }
             try {
                 return analyze(body, onStep) to body
             } catch (e: ApiError) {

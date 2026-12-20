@@ -378,6 +378,7 @@ class CheckActivity : AppCompatActivity() {
                         // phone's cores); the screen closing interrupts it.
                         api.deepCheck(
                             AnalyzeRequest.fromExtraction(extraction),
+                            addons = settings.addons,
                             solve = { challenge ->
                                 runOnUiThread { if (!isDestroyed) status.setText(R.string.solving) }
                                 ProofOfWork.solve(challenge.challenge, challenge.bits)

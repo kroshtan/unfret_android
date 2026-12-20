@@ -340,4 +340,36 @@ class ResultsTest {
         assertNull(kind("""{"score": 40, "explanation": "x"}"""))
         assertNull(AnalysisResult.parse(JSONObject("""{"score": 40, "explanation": "x", "charge_note": null}""")).chargeNote)
     }
+
+    @Test
+    fun `the turned-on add-ons - the consumer protection level before them, each one's level and dated facts`() {
+        val result = AnalysisResult.parse(
+            JSONObject(
+                """{"score": 40, "explanation": "x", "verdict": {"band": "careful", "label": "x", "headline": "x",
+                "reasons": [], "risk": {"level": 4, "key": "wont_arrive", "label": "Level 4 · Raised for Ethics",
+                "because": [], "explanation": "Raised to 4 because Ethics is on."},
+                "addons": {"requested": ["environment", "ethics"], "protection": {"level": 1, "label": "Pressure and tricks"},
+                "results": [
+                  {"addon": "environment", "name": "Environment", "level": null, "label": "Not enough data",
+                   "explanation": "The page states nothing environmental that could be checked.", "findings": []},
+                  {"addon": "ethics", "name": "Ethics", "level": 4, "label": "On an official forced-labor or sanctions list",
+                   "explanation": "x", "findings": [{"addon": "ethics", "type": "uflpa_entity", "effect": "concern", "level": 4,
+                   "text": "Listed on the UFLPA Entity List.", "source": "UFLPA Entity List", "date": "2026-12-01"},
+                   {"addon": "ethics", "type": "x", "effect": "note", "text": "", "source": "The page"}]}],
+                "raised_by": ["ethics"]}}}""",
+            ),
+        )
+        assertEquals(4, result.risk?.level)
+        assertEquals("Level 4 · Raised for Ethics", result.risk?.label)
+        val addons = result.addons!!
+        assertEquals(AddOns.Protection(1, "Pressure and tricks"), addons.protection)
+        assertEquals(listOf("Environment" to null, "Ethics" to 4), addons.results.map { it.name to it.level })
+        assertEquals(
+            listOf(AddOns.Fact("Listed on the UFLPA Entity List.", "concern", "UFLPA Entity List", "2026-12-01")),
+            addons.results[1].findings,
+        )
+        // No add-on on, or an older server: nothing.
+        assertNull(AnalysisResult.parse(JSONObject("""{"score": 40, "explanation": "x", "verdict": {"band": "careful"}}""")).addons)
+        assertNull(AddOns.parse(JSONObject("""{"results": []}""")))
+    }
 }

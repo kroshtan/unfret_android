@@ -136,6 +136,89 @@
                     android:text="@string/free_line"
                     android:textAppearance="@style/TextAppearance.Unfret.Body" />
 
+                <!-- The optional add-ons (Environment, Ethics, Data): off by default, kept on the phone only. -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/addons_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/addons_title"
+                            android:textAppearance="@style/TextAppearance.Unfret.Title" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/addons_body"
+                            android:textAppearance="@style/TextAppearance.Unfret.Body" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/addon_environment"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:minHeight="48dp"
+                            android:text="@string/addon_environment" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/addon_environment_about"
+                            android:textAppearance="@style/TextAppearance.Unfret.Small" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/addon_ethics"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:minHeight="48dp"
+                            android:text="@string/addon_ethics" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/addon_ethics_about"
+                            android:textAppearance="@style/TextAppearance.Unfret.Small" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/addon_data"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:minHeight="48dp"
+                            android:text="@string/addon_data" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/addon_data_about"
+                            android:textAppearance="@style/TextAppearance.Unfret.Small" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/addons_kept"
+                            android:textAppearance="@style/TextAppearance.Unfret.Small" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/addons_about"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/addons_about" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <!-- Reports ("Wrong result?") and the optional contributor key. -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"

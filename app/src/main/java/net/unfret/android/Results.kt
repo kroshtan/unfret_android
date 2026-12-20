@@ -159,6 +159,57 @@ data class Risk(
 }
 
 /**
+ * The turned-on add-ons of a deep check (`verdict.addons`): the consumer protection level before them ([protection])
+ * and each add-on's own level 0–4, or null for "Not enough data", with its sourced, dated facts. The overall level
+ * ([Risk]) is already the worst of them all; when an add-on raised it, its label says so ("Level 4 · Raised for Ethics").
+ */
+data class AddOns(val protection: Protection?, val results: List<Result>) {
+    data class Protection(val level: Int, val label: String)
+
+    data class Result(val name: String, val level: Int?, val label: String, val explanation: String, val findings: List<Fact>)
+
+    /** [effect]: concern (counts toward the add-on's level), positive or note. */
+    data class Fact(val text: String, val effect: String, val source: String, val date: String)
+
+    companion object {
+        /** The add-ons, in the order the server lists them. */
+        val ALL = listOf("environment", "ethics", "data")
+
+        /** Only known add-ons, in [ALL]'s order, each once. */
+        fun valid(names: List<String>): List<String> = ALL.filter { it in names }
+
+        private fun text(json: JSONObject, name: String): String = if (json.isNull(name)) "" else json.optString(name)
+
+        private fun level(json: JSONObject, name: String): Int? =
+            if (json.has(name) && !json.isNull(name)) json.optInt(name, -1).takeIf { it in 0..Risk.MAX } else null
+
+        /** Null when no add-on was on (or an older server's result). */
+        fun parse(json: JSONObject?): AddOns? {
+            val list = json?.optJSONArray("results") ?: return null
+            val results = (0 until list.length()).mapNotNull { i ->
+                val r = list.optJSONObject(i) ?: return@mapNotNull null
+                val facts = r.optJSONArray("findings")
+                Result(
+                    name = text(r, "name").ifEmpty { text(r, "addon") },
+                    level = level(r, "level"),
+                    label = text(r, "label"),
+                    explanation = text(r, "explanation"),
+                    findings = (0 until (facts?.length() ?: 0)).mapNotNull { j ->
+                        val f = facts?.optJSONObject(j) ?: return@mapNotNull null
+                        Fact(text(f, "text"), text(f, "effect"), text(f, "source"), text(f, "date")).takeIf { it.text.isNotEmpty() }
+                    },
+                )
+            }
+            if (results.isEmpty()) return null
+            val protection = json.optJSONObject("protection")?.let { p ->
+                level(p, "level")?.let { Protection(it, text(p, "label")) }
+            }
+            return AddOns(protection, results)
+        }
+    }
+}
+
+/**
  * A finding behind the risk level, as shown: its title, and the detail and source of the reason of the same type when
  * the result has one (`verdict.reasons`).
  */
@@ -198,6 +249,8 @@ data class AnalysisResult(
     val chargeNote: String? = null,
     /** The overall risk level; null from an older server (the band is shown then). */
     val risk: Risk? = null,
+    /** The turned-on add-ons; null when none was on. */
+    val addons: AddOns? = null,
 ) {
     /**
      * The findings behind the risk level, worst first, each once, with the reason's detail and source where the result
@@ -291,6 +344,7 @@ data class AnalysisResult(
                 freeCheck = if (json.has("free_check") && !json.isNull("free_check")) json.optBoolean("free_check") else null,
                 chargeNote = text(json, "charge_note").takeIf { it.isNotEmpty() },
                 risk = if (score >= 0) Risk.parse(json.optJSONObject("verdict")?.optJSONObject("risk")) else null,
+                addons = if (score >= 0) AddOns.parse(json.optJSONObject("verdict")?.optJSONObject("addons")) else null,
             )
         }
 

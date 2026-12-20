@@ -63,7 +63,8 @@ see [Building](#building)) and turn on the app's dev-server switch.
 - **Wrong result?** sends that check's request, its result and what you chose (`POST /v1/labels`). A report keeps
   the page it's about, never who sent it. An optional contributor key (32 random bytes, made on the phone, off by
   default) goes only with reports and contributor calls, never with a check.
-- **Kept on the phone:** whether you accepted the intro, and the contributor key if you turned it on. The pages you open are forgotten: the
+- **Kept on the phone:** whether you accepted the intro, the contributor key if you turned it on, and which add-ons
+  (Environment, Ethics, Data) are on. The pages you open are forgotten: the
   WebView runs in its own process, and when you close the page its cookies, storage, cache and other files are
   deleted and that process ends. Nothing goes into Android's backup.
 

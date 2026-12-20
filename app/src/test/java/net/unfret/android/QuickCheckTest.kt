@@ -65,6 +65,26 @@ class QuickCheckTest {
     }
 
     @Test
+    fun `the add-ons turned on go with a deep check, known ones only, and never into a report`() {
+        val transport = RoutedTransport(
+            mapOf(
+                "GET /v1/analyze/challenge" to listOf(200 to challenge, 200 to challenge),
+                "POST /v1/analyze/stream" to listOf(200 to result, 200 to result),
+            ),
+        )
+        val api = UnfretApi(UnfretApi.DEV, transport, donateOff = false)
+        val (_, sent) = api.deepCheck(page, addons = listOf("data", "nope", "environment"), solve = { "7" })
+        assertEquals(listOf("environment", "data"), (0 until sent.getJSONArray("addons").length()).map { sent.getJSONArray("addons").getString(it) })
+        val report = LabelReport("lt1", sent, level = 2).body().getJSONObject("request")
+        assertFalse(report.has("addons"))
+        assertFalse(report.has("proof_of_work"))
+        // None on: no `addons` at all.
+        val (_, plain) = api.deepCheck(page, solve = { "7" })
+        assertFalse(plain.has("addons"))
+        assertEquals(listOf("environment", "ethics", "data"), AddOns.valid(listOf("data", "ethics", "environment", "")))
+    }
+
+    @Test
     fun `a refused challenge is fetched and solved once more`() {
         val transport = RoutedTransport(
             mapOf(

@@ -57,7 +57,23 @@ class MainActivity : AppCompatActivity() {
         contributorSwitch.setOnCheckedChangeListener { _, on -> if (on) startContributing() else askStopContributing() }
         contributorHandle.setOnClickListener { askHandle() }
         findViewById<MaterialButton>(R.id.leaderboard).setOnClickListener { showLeaderboard() }
-        for (id in intArrayOf(R.id.intro_title, R.id.check_title, R.id.reports_title)) {
+        // The add-ons: off by default, kept on the phone only, sent with deep checks (AppSettings.addons).
+        val addonSwitches = mapOf(
+            "environment" to findViewById<MaterialSwitch>(R.id.addon_environment),
+            "ethics" to findViewById<MaterialSwitch>(R.id.addon_ethics),
+            "data" to findViewById<MaterialSwitch>(R.id.addon_data),
+        )
+        val addonsOn = settings.addons
+        for ((name, switch) in addonSwitches) {
+            switch.isChecked = name in addonsOn
+            switch.setOnCheckedChangeListener { _, _ ->
+                settings.addons = addonSwitches.filterValues { it.isChecked }.keys.toList()
+            }
+        }
+        findViewById<MaterialButton>(R.id.addons_about).setOnClickListener {
+            openInBrowser(storefront.infoPage(settings.apiBase, "/about") + "#addons")
+        }
+        for (id in intArrayOf(R.id.intro_title, R.id.check_title, R.id.addons_title, R.id.reports_title)) {
             ViewCompat.setAccessibilityHeading(findViewById(id), true)
         }
 

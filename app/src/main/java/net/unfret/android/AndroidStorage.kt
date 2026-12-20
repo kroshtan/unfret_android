@@ -6,7 +6,7 @@ import java.security.KeyStore
 
 /**
  * What the app keeps on the phone: whether the intro was accepted (and which version), the contributor key when the
- * user turned it on, and in debug builds which server to use. Nothing about the pages checked, and no pass: checks are
+ * user turned it on, which add-ons are on, and in debug builds which server to use. Nothing about the pages checked, and no pass: checks are
  * free and tied to no one. None of it is in a backup (`res/xml/backup_rules.xml`, `res/xml/data_extraction_rules.xml`).
  */
 class AppSettings(context: Context) {
@@ -61,6 +61,17 @@ class AppSettings(context: Context) {
             prefs.edit { if (value == null) remove(CONTRIBUTOR_KEY) else putString(CONTRIBUTOR_KEY, value) }
         }
 
+    /**
+     * The add-ons turned on ([AddOns.ALL]: environment, ethics, data), in that order; off by default. Sent with a deep
+     * check only, as plain on/off flags the server never stores.
+     */
+    var addons: List<String>
+        get() = AddOns.valid(prefs.getString(ADDONS, null).orEmpty().split(','))
+        set(value) {
+            val on = AddOns.valid(value)
+            prefs.edit { if (on.isEmpty()) remove(ADDONS) else putString(ADDONS, on.joinToString(",")) }
+        }
+
     companion object {
         /** `shared_prefs/unfret.xml`: excluded from every backup. */
         const val FILE = "unfret"
@@ -70,6 +81,7 @@ class AppSettings(context: Context) {
         private const val CONSENT_VERSION = 3
         private const val SERVER = "server"
         private const val CONTRIBUTOR_KEY = "contributor_key"
+        private const val ADDONS = "addons"
     }
 }
 
