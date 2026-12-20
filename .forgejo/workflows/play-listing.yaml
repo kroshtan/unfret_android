@@ -1,0 +1,56 @@
+name: Update the Play listing
+
+# By hand only: Actions → "Update the Play listing" → Run workflow. It sends main's store/play/listing.en-US.md (app
+# name, short and full description) to Google Play's en-US store listing through the Android Publisher API
+# (scripts/play-listing.py; docs/RELEASING.md, "The Play listing text"). Only fields that differ are sent, in one
+# edit that is committed, so Play reviews the change. Images, the video and other languages are left alone.
+#
+# `dry_run` (on by default) signs in, reads the listing and prints what would change, committing nothing.
+#
+# Repo secret: PLAY_SERVICE_ACCOUNT_JSON (as for "Release APK"), on the deploy runner only.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: show what would change; commit nothing"
+        required: true
+        default: true
+        type: boolean
+
+concurrency:
+  group: play-listing-unfret-android
+  cancel-in-progress: false
+
+jobs:
+  play-listing:
+    runs-on: kroshtan-deploy
+    container:
+      # The same image as "Release APK" (python3 and openssl); keep the digests in step.
+      image: ghcr.io/cirruslabs/android-sdk:36@sha256:f9b3ea9ed2b5fc9522adae82c7b4622ab7aa54207ef532c8e615a347dca08f31
+    steps:
+      # This image has no node, which actions/checkout needs: fetch with git (the repository is public).
+      - name: Check out
+        env:
+          SERVER: ${{ forgejo.server_url }}
+          REPO: ${{ forgejo.repository }}
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin "$SERVER/$REPO.git"
+          git fetch -q --depth 1 origin +refs/heads/main:refs/remotes/origin/main
+          git checkout -q origin/main
+      - name: Update the listing on Google Play
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]]; then
+            echo "::error::PLAY_SERVICE_ACCOUNT_JSON is not set (docs/RELEASING.md)"
+            exit 1
+          fi
+          if [[ "$DRY_RUN" == true ]]; then
+            python3 scripts/play-listing.py --dry-run
+          else
+            python3 scripts/play-listing.py
+          fi
