@@ -64,7 +64,7 @@ Tap Wrong result? under a result to say which risk level is right and which reas
 
 Private by design
 • Nothing is read or sent until you tap Check this page or Quick check.
-• The page is read on your phone. Account menus, greetings, forms, checkout and delivery areas are removed first. On a private seller's ad, the seller's name is never read.
+• The page is read on your phone. Account menus, greetings, forms, checkout and delivery areas are removed first; of the shop's own sign-up forms and cookie banner, only a description is read, never what you type or tick. On a private seller's ad, the seller's name is never read.
 • Only the page address, the product facts and the visible text go to unfret.net. No account, no device ID, no location, no contacts.
 • The app keeps nothing about the pages you check. Their cookies and cache are deleted when you close them.
 • No ads, no trackers, no analytics, no affiliate links to shops.

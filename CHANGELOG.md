@@ -7,6 +7,9 @@
   as `addons` (never with a quick check or a report). Under the result: the consumer protection level before them and
   each turned-on add-on's own level (or "Not enough data") with its dated facts. Needs a backend with add-ons; an
   older server ignores the option.
+- **Everyone is asked for consent again** (consent version 4): the intro now says a check also reads a description
+  of the shop's own sign-up forms and cookie banner (the kinds of details a form asks for, the boxes the shop ticked
+  in advance, the shop's own wording), never what you type or tick.
 - **The level decides what shows, not the band.** With a risk level, how many reasons show (one at level 0, all
   above) and whether the "overall" reason is needed follow the level; the band only decides this for an older
   server's result without a level. The "overall" reason reads "Several small things together" (was "Scored lower

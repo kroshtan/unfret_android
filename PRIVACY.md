@@ -26,7 +26,9 @@ Before anything leaves your phone, account menus, greetings, forms and input fie
 areas, and any address that isn't in the business's own contact section are removed from a copy of the page; inside
 those areas not even the names in the code are read, and on a private seller's ad no other sites are. These
 rules keep your own name, address, e-mail address and phone number on your phone; when in doubt, the app strips.
-The page itself is not changed. The code that does this is the browser extension's own.
+Of the shop's own sign-up forms and its cookie banner, only a description is read (for the Data add-on): the kinds of
+details a form asks for (never a value), the boxes the shop ticked in advance, its links and the shop's own wording
+around it, and the banner's text and buttons. Never what you type or tick. The page itself is not changed. The code that does this is the browser extension's own.
 
 ## What is sent, and to whom
 
