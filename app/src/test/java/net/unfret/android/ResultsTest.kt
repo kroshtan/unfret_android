@@ -65,6 +65,37 @@ class ResultsTest {
     }
 
     @Test
+    fun `with a risk level, the level decides which reasons show, never the band`() {
+        // Floris, 2026-12-19: the card follows the level. A "Looks fine" band at level 2 shows every reason...
+        val raised = AnalysisResult.parse(
+            JSONObject(
+                """{"score": 85, "explanation": "x", "verdict": {"band": "reliable", "label": "x", "headline": "x",
+                "reasons": [{"title": "a", "detail": "", "severity": "high"}, {"title": "b", "detail": "", "severity": "low"}],
+                "risk": {"level": 2, "key": "overpaying", "label": "May cost more than it's worth", "because": []}}}""",
+            ),
+        )
+        assertEquals(listOf("a", "b"), raised.reasonsToShow.map { it.title })
+        assertFalse(raised.positivesFirst)
+        // ...and a "Think twice" band at level 0 shows at most one, with its good signs first and no overall reason.
+        val none = AnalysisResult.parse(
+            JSONObject(
+                """{"score": 40, "explanation": "x", "verdict": {"band": "careful", "label": "x", "headline": "x",
+                "reasons": [{"title": "a", "detail": "", "severity": "low"}, {"title": "b", "detail": "", "severity": "low"}],
+                "risk": {"level": 0, "key": "none", "label": "No concerns found", "because": []}}}""",
+            ),
+        )
+        assertEquals(listOf("a"), none.reasonsToShow.map { it.title })
+        assertTrue(none.positivesFirst)
+        val noReasons = AnalysisResult.parse(
+            JSONObject(
+                """{"score": 40, "explanation": "x", "verdict": {"band": "careful", "label": "x", "headline": "x",
+                "reasons": [], "risk": {"level": 0, "key": "none", "label": "No concerns found", "because": []}}}""",
+            ),
+        )
+        assertFalse(noReasons.needsOverallReason)
+    }
+
+    @Test
     fun `an unknown or missing band keeps the verdict, banded by its score`() {
         val result = AnalysisResult.parse(JSONObject("""{"score": 10, "explanation": "x", "verdict": {"band": "new", "headline": "h"}}"""))
         assertNull(result.verdict!!.band)

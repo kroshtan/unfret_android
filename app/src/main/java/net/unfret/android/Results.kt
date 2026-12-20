@@ -250,17 +250,22 @@ data class AnalysisResult(
 
     val band: Band? get() = if (!assessed) null else verdict?.band ?: Band.fromScore(score)
 
-    /** The reasons and good signs in the order to show them: for a reliable page, the good signs first and at most one reason. */
+    /**
+     * The reasons to show: at risk level 0 at most one (its good signs come first), otherwise all. Without a level (an
+     * older server), the band decides the same way.
+     */
     val reasonsToShow: List<Reason>
-        get() = verdict?.let { if (it.band == Band.RELIABLE) it.reasons.take(1) else it.reasons }.orEmpty()
+        get() = verdict?.let { if (risk?.let { r -> r.level == 0 } ?: (it.band == Band.RELIABLE)) it.reasons.take(1) else it.reasons }.orEmpty()
 
     val positivesFirst: Boolean get() = risk?.let { it.level == 0 } ?: (verdict?.band == Band.RELIABLE)
 
     /**
-     * Whether to show the catalogue's "overall" reason ("Scored lower than most pages"): a verdict below "Looks fine"
-     * always names one. The server always sends one; a result without any (an older server's, without a verdict) doesn't.
+     * Whether to show the catalogue's "overall" reason ("Several small things together"): a result with a concern (a
+     * level above 0, or for an older server a band below "Looks fine") always names one. The server always sends one;
+     * a result without any (an older server's, without a verdict) doesn't.
      */
-    val needsOverallReason: Boolean get() = band.let { it != null && it != Band.RELIABLE } && reasonsToShow.isEmpty()
+    val needsOverallReason: Boolean
+        get() = (risk?.let { it.level > 0 } ?: band.let { it != null && it != Band.RELIABLE }) && reasonsToShow.isEmpty()
 
     /** The suggestion to show under the result: a quick result's, when the server makes one. */
     val deepHint: DeepCheck? get() = verdict?.deepCheck?.takeIf { tier == "quick" && assessed }
