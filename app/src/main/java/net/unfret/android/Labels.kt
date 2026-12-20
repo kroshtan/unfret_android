@@ -31,7 +31,11 @@ data class LabelReport(
     fun body(): JSONObject {
         require(complete) { "a level, a wrong finding or a missing one is needed" }
         require(level == null || level in 0..Risk.MAX) { "level $level" }
-        val page = JSONObject(request.toString()).apply { remove("proof_of_work") }
+        // Without the add-ons too: a report is about the consumer protection scan.
+        val page = JSONObject(request.toString()).apply {
+            remove("proof_of_work")
+            remove("addons")
+        }
         val body = JSONObject().put("label_token", token).put("request", page)
         if (level != null) body.put("level", level)
         if (wrong.isNotEmpty()) body.put("wrong", JSONArray(wrong))

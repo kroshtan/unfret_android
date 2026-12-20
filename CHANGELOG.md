@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Add-ons: Environment, Ethics, Data.** Three switches on the home screen, off by default, on top of the consumer
+  protection scan (always on), with a link to what each one checks. Kept on the phone only and sent with a deep check
+  as `addons` (never with a quick check or a report). Under the result: the consumer protection level before them and
+  each turned-on add-on's own level (or "Not enough data") with its dated facts. Needs a backend with add-ons; an
+  older server ignores the option.
 - **The level decides what shows, not the band.** With a risk level, how many reasons show (one at level 0, all
   above) and whether the "overall" reason is needed follow the level; the band only decides this for an older
   server's result without a level. The "overall" reason reads "Several small things together" (was "Scored lower

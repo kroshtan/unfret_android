@@ -26,6 +26,21 @@
     <!-- Your reports, and the optional contributor key -->
     <string name="reports_title">Your reports</string>
     <string name="reports_body">When Unfret gets a page wrong, tap Wrong result? under the result. A report keeps the page it\'s about, never who sent it.</string>
+    <string name="addons_title">Add-ons</string>
+    <string name="addons_body">The consumer protection scan is always on: it is the main check and sets the risk level. Turn on extra checks, if you like. They run with deep checks only, each gets its own level under the result, and they can raise the overall level, never lower it.</string>
+    <string name="addon_environment">Environment</string>
+    <string name="addon_environment_about">Green claims, materials, energy and repair labels, where it ships from.</string>
+    <string name="addon_ethics">Ethics</string>
+    <string name="addon_ethics_about">The company behind the offer, against official forced-labor and sanctions lists.</string>
+    <string name="addon_data">Data</string>
+    <string name="addon_data_about">What the shop asks of your data, who gets it, and what its privacy policy says.</string>
+    <string name="addons_kept">Kept on this phone only. Sent with a deep check as on/off switches, never stored.</string>
+    <string name="addons_about">What each add-on checks</string>
+    <string name="addons_result_title">Add-ons</string>
+    <string name="addons_protection">Consumer protection</string>
+    <string name="addon_line">%1$s: %2$s</string>
+    <string name="addon_level_described">%1$s, level %2$d: %3$s</string>
+    <string name="addon_finding_source">%1$s, found on %2$s</string>
     <string name="contributor_switch">Use a contributor key</string>
     <string name="contributor_about">A random key made on this phone and sent only with your reports, never with a check. Reports with a key count for more, and you can put a name of your choosing on the leaderboard. If you lose the key, you start a new profile.</string>
     <string name="contributor_loading">Looking up your reports…</string>
