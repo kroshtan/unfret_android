@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-20)
 
 - **Add-ons: Environment, Ethics, Data.** Three switches on the home screen, off by default, on top of the consumer
   protection scan (always on), with a link to what each one checks. Kept on the phone only and sent with a deep check
@@ -11,6 +11,10 @@
   above) and whether the "overall" reason is needed follow the level; the band only decides this for an older
   server's result without a level. The "overall" reason reads "Several small things together" (was "Scored lower
   than most pages"). No score or band is shown next to a level.
+- **The page reader at unfret_extension@2da767f** (extension 0.15.0): it also reads a shop's sign-up forms and its
+  cookie banner (`signup_forms`, `cookie_banner`, for the Data add-on: the kinds of details a form asks for, never a
+  value), and reads timers and fees as the backend does now (a countdown only when it shows one; fees are service,
+  handling or booking fees, not shipping wording).
 - **The page address is cleaned before it is sent**, as the browser extension cleans it (its `checkedUrl`, from
   `src/shared/urls.ts` at the same pinned commit, unfret_extension@e22af37): no fragment, user name or password, and
   no tracking, session or e-mail parameters (`utm_*`, `gclid`, `token`, `email`, …). Until now the app sent the
