@@ -77,8 +77,11 @@ class AppSettings(context: Context) {
         const val FILE = "unfret"
         private const val CONSENT = "consent_version"
 
-        /** 3: no pass; checks are free and tied to no one (after 0.1.0). */
-        private const val CONSENT_VERSION = 3
+        /**
+         * 3: no pass; checks are free and tied to no one (after 0.1.0). 4 (0.3.0): a description of the shop's own
+         * sign-up forms and cookie banner, never what the user types or ticks.
+         */
+        private const val CONSENT_VERSION = 4
         private const val SERVER = "server"
         private const val CONTRIBUTOR_KEY = "contributor_key"
         private const val ADDONS = "addons"
