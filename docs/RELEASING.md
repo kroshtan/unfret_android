@@ -304,7 +304,10 @@ Actions → **Update the Play listing** (`.forgejo/workflows/play-listing.yaml`,
 [store/play/listing.en-US.md](../store/play/listing.en-US.md) (the code blocks under "App name", "Short description"
 and "Full description": `title`, `shortDescription`, `fullDescription`), and commits, so Play reviews the change as
 one made in Play Console. The video, images and other languages are left alone; nothing to change sends nothing. A
-dry run reads the listing, prints what would change and deletes the edit. It uses `PLAY_SERVICE_ACCOUNT_JSON`.
+dry run reads the listing, prints what would change and deletes the edit. It uses `PLAY_SERVICE_ACCOUNT_JSON`,
+whose service account needs the app permission **Manage store presence** in Play Console (Users and permissions →
+the service account → App permissions → Unfret) besides the release permissions; without it the commit fails with
+HTTP 403 and nothing changes.
 
 ### The upload key
 
