@@ -7,6 +7,8 @@
   background, `icon_background` #1C1C1A), a monochrome layer of its own for themed icons, the logo in the app bar, and
   the Play listing's icon and feature graphic (`store/play/graphics.mjs`). It ships with the next regular release;
   nothing is uploaded by this change.
+- **The Play feature graphic's words.** "Fake sellers, fake shops and fake discounts" (Unfret never calls a shop
+  fake) and the old tagline make way for the website's headline, "Hang on. Let's look at that first."
 
 ## 0.3.0 (2026-12-20)
 
