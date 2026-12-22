@@ -14,18 +14,19 @@ import { chromium } from "playwright";
 const here = dirname(fileURLToPath(import.meta.url));
 const raw = process.argv[2];
 
-// The brand: the launcher icon's colours (app/src/main/res/values/colors.xml: icon_background, brand_ink) and its
-// mark (drawable/ic_launcher_foreground.xml, the extension's brand/unfret.svg), on the 128-unit grid of the brand SVG.
-const BRAND = "#1f8a70";
-const MARK_PATHS = `<circle cx="45" cy="44" r="7.5" fill="#fff"/><circle cx="79" cy="44" r="7.5" fill="#fff"/>
-  <path d="M31 70 L50 89 Q58 96 66 89 L99 57" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="round"
-  stroke-linejoin="round"/>`;
+// The brand: the launcher icon's colours (app/src/main/res/values/colors.xml: icon_background) and its mark
+// (drawable/ic_launcher_foreground.xml: a receipt with one line highlighted; the metarepo's
+// media/brand/receipt-mark-square.svg), on a 128-unit grid.
+const BRAND = "#1c1c1a";
+const MARK_PATHS = `<path d="M42 29 H86 V90 L80.5 96.5 L75 90 L69.5 96.5 L64 90 L58.5 96.5 L53 90 L47.5 96.5 L42 90 Z"
+  fill="#fbfbf8" stroke="#fbfbf8" stroke-width="2" stroke-linejoin="round"/><rect x="49" y="38" width="30" height="10"
+  fill="#ffd43b"/><path d="M50 59 H78 M50 70 H69" stroke="#1c1c1a" stroke-width="5"/>`;
 // The tile, square and full bleed (no rounding: Play applies its own mask and shadow).
-const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 120 120"><rect x="4" y="4" width="120" height="120"
+const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128"
   fill="${BRAND}"/>${MARK_PATHS}</svg>`;
-// The rounded tile, as on the website and the extension's promo tiles.
+// The rounded tile, as on the website's press page.
 const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect x="4" y="4" width="120" height="120"
-  rx="30" fill="${BRAND}"/>${MARK_PATHS}</svg>`;
+  rx="28" fill="${BRAND}"/>${MARK_PATHS}</svg>`;
 const svgUrl = (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'DejaVu Sans', Arial, sans-serif";
 
@@ -44,11 +45,11 @@ const SCREENSHOTS = [
 ];
 
 const featureGraphic = `<body style="margin:0;width:1024px;height:500px;display:flex;align-items:center;
-  justify-content:center;gap:52px;background:linear-gradient(135deg,#f3faf7,#dff1ea);font-family:${FONT};color:#123b32">
+  justify-content:center;gap:52px;background:#e4e4e0;font-family:${FONT};color:#1c1c1a">
   <img src="${svgUrl(MARK)}" width="200" height="200">
   <div><div style="font-size:104px;font-weight:700;letter-spacing:-0.02em;line-height:1">Unfret</div>
-  <div style="font-size:40px;margin-top:20px;color:#1f5f50">Check before you pay.</div>
-  <div style="font-size:24px;margin-top:16px;color:#3d6e62;max-width:520px;line-height:1.35">Fake sellers, fake shops
+  <div style="font-size:40px;margin-top:20px;color:#1c1c1a">Check before you pay.</div>
+  <div style="font-size:24px;margin-top:16px;color:#53534d;max-width:520px;line-height:1.35">Fake sellers, fake shops
   and fake discounts, spotted on your phone.</div></div></body>`;
 
 const browser = await chromium.launch();
