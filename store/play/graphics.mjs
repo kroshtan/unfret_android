@@ -17,9 +17,9 @@ const raw = process.argv[2];
 // The brand: the launcher icon's colours (app/src/main/res/values/colors.xml: icon_background) and its mark
 // (drawable/ic_launcher_foreground.xml: a receipt with one line highlighted; the metarepo's
 // media/brand/receipt-mark-square.svg), on a 128-unit grid.
-const BRAND = "#1c1c1a";
+const BRAND = "#d9d7d0"; // stone: yellow stays the one highlighted line, never a field next to black
 const MARK_PATHS = `<path d="M42 29 H86 V90 L80.5 96.5 L75 90 L69.5 96.5 L64 90 L58.5 96.5 L53 90 L47.5 96.5 L42 90 Z"
-  fill="#fbfbf8" stroke="#fbfbf8" stroke-width="2" stroke-linejoin="round"/><rect x="49" y="38" width="30" height="10"
+  fill="#fbfbf8" stroke="#1c1c1a" stroke-width="5" stroke-linejoin="round"/><rect x="49" y="38" width="30" height="10"
   fill="#ffd43b"/><path d="M50 59 H78 M50 70 H69" stroke="#1c1c1a" stroke-width="5"/>`;
 // The tile, square and full bleed (no rounding: Play applies its own mask and shadow).
 const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128"

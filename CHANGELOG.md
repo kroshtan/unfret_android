@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **The icon on stone.** The launcher icon's background, the Play icon and the feature graphic's tile are stone
+  (`#D9D7D0`) instead of ink, the receipt with its ink outline; yellow stays the one highlighted line. Ships with the
+  next regular release; nothing is uploaded.
 - **The receipt mark.** The app's icon is now a receipt with one line highlighted (ink, paper and highlighter
   yellow), replacing the smiling check on green: the adaptive launcher icon (the mark in the safe zone on an ink
   background, `icon_background` #1C1C1A), a monochrome layer of its own for themed icons, the logo in the app bar, and
