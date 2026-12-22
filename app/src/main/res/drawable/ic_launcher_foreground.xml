@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Unfret's mark (a receipt with one line highlighted; the metarepo's media/brand/receipt-mark-square.svg) without
-     its square, scaled into the adaptive icon's 66 dp safe zone. -->
+     its square, scaled into the adaptive icon's 66 dp safe zone, on the stone background (icon_background). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -13,8 +13,8 @@
         android:translateY="5.04">
         <path
             android:fillColor="#FBFBF8"
-            android:strokeColor="#FBFBF8"
-            android:strokeWidth="2"
+            android:strokeColor="#1C1C1A"
+            android:strokeWidth="5"
             android:strokeLineJoin="round"
             android:pathData="M42,29 H86 V90 L80.5,96.5 L75,90 L69.5,96.5 L64,90 L58.5,96.5 L53,90 L47.5,96.5 L42,90 Z" />
         <path

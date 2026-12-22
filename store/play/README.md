@@ -6,7 +6,7 @@ description) are in [listing.en-US.md](listing.en-US.md). Regenerate everything 
 
 | File | Size | Play Console field | What it is |
 | --- | --- | --- | --- |
-| `icon-512.png` | 512×512, 32-bit PNG (RGBA) | App icon | The launcher icon: the receipt mark on its ink square (`#1C1C1A`), full bleed: Play adds its own rounding and shadow |
+| `icon-512.png` | 512×512, 32-bit PNG (RGBA) | App icon | The launcher icon: the receipt mark on its stone square (`#D9D7D0`), full bleed: Play adds its own rounding and shadow |
 | `feature-graphic-1024x500.png` | 1024×500, 24-bit PNG | Feature graphic | The mark, "Unfret" and the website's headline "Hang on. Let's look at that first.", in the style of the extension's promo tiles; no prices, no buying words, no shop or brand names |
 | `screenshots/1-home.png` | 1080×1920 (9:16), 24-bit PNG | Phone screenshots | The home screen after the first start: the link box, "Checks are free. No account, no pass." |
 | `screenshots/2-shared-page.png` | same | Phone screenshots | A link shared to Unfret: the page opens inside the app, with Check this page and Quick check |
