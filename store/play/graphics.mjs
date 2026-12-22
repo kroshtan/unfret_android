@@ -48,9 +48,8 @@ const featureGraphic = `<body style="margin:0;width:1024px;height:500px;display:
   justify-content:center;gap:52px;background:#e4e4e0;font-family:${FONT};color:#1c1c1a">
   <img src="${svgUrl(MARK)}" width="200" height="200">
   <div><div style="font-size:104px;font-weight:700;letter-spacing:-0.02em;line-height:1">Unfret</div>
-  <div style="font-size:40px;margin-top:20px;color:#1c1c1a">Check before you pay.</div>
-  <div style="font-size:24px;margin-top:16px;color:#53534d;max-width:520px;line-height:1.35">Fake sellers, fake shops
-  and fake discounts, spotted on your phone.</div></div></body>`;
+  <div style="font-size:40px;margin-top:20px;line-height:1.2"><b style="display:block">Hang on.</b>Let's look at that
+  first.</div></div></body>`;
 
 const browser = await chromium.launch();
 try {
