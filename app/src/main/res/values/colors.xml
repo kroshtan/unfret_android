@@ -24,5 +24,5 @@
     <color name="stop_soft">#F8E5E0</color>
     <color name="on_band">#FFFFFF</color>
     <!-- The launcher icon is the same in both themes. -->
-    <color name="icon_background">#1F8A70</color>
+    <color name="icon_background">#1C1C1A</color>
 </resources>

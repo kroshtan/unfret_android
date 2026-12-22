@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **The receipt mark.** The app's icon is now a receipt with one line highlighted (ink, paper and highlighter
+  yellow), replacing the smiling check on green: the adaptive launcher icon (the mark in the safe zone on an ink
+  background, `icon_background` #1C1C1A), a monochrome layer of its own for themed icons, the logo in the app bar, and
+  the Play listing's icon and feature graphic (`store/play/graphics.mjs`). It ships with the next regular release;
+  nothing is uploaded by this change.
+
 ## 0.3.0 (2026-12-20)
 
 - **Add-ons: Environment, Ethics, Data.** Three switches on the home screen, off by default, on top of the consumer
