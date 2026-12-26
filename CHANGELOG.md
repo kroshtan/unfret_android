@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **AGPL-3.0.** The app's code is under the AGPL-3.0 instead of MIT, like the backend and the extension; releases
+  before this change stay under MIT. The Play listing text says so.
 - **The icon on stone.** The launcher icon's background, the Play icon and the feature graphic's tile are stone
   (`#D9D7D0`) instead of ink, the receipt with its ink outline; yellow stays the one highlighted line. Ships with the
   next regular release; nothing is uploaded.

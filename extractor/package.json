@@ -1,7 +1,7 @@
 {
   "name": "unfret-android-extractor",
   "private": true,
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "type": "module",
   "description": "Bundles the Unfret browser extension's page extractor for the Android app's WebView.",
   "scripts": {

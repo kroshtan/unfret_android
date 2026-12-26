@@ -1,7 +1,7 @@
 {
   "name": "unfret-android-play-store-images",
   "private": true,
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "type": "module",
   "description": "Renders the Google Play listing's icon, feature graphic and screenshots (README.md).",
   "scripts": {

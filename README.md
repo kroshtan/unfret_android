@@ -173,4 +173,4 @@ On `main`, a newer commit's run cancels the older one's too: nothing here deploy
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+AGPL-3.0, see [LICENSE](LICENSE). Releases before this change stay under MIT.

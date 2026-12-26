@@ -70,7 +70,7 @@ Private by design
 • Only the page address, the product facts and the visible text go to unfret.net. No account, no device ID, no location, no contacts.
 • No ads, no trackers, no analytics, no affiliate links to shops.
 
-The code is open source (MIT): https://git.kroshtan.com/kroshtan/unfret_android
+The code is open source (AGPL-3.0): https://git.kroshtan.com/kroshtan/unfret_android
 Privacy statement: https://unfret.net/privacy
 ```
 
